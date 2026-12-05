@@ -28,14 +28,16 @@ The question was open. In dimension seven the matching statement is false: Milno
 
 The paper builds a sequence of closed smooth 4-manifolds
 
-$$X_i = X\bigl(K(p_{i1}),\,K(p_{i2})\bigr), \qquad i \ge 1,$$
+```math
+X_i = X\bigl(K(p_{i1}),\,K(p_{i2})\bigr), \qquad i \ge 1,
+```
 
 from two knots. Each $X_i$ is a homotopy 4-sphere, so Freedman's theorem makes it homeomorphic to $S^4$. The paper calls these manifolds *knot-bar spheres*. Its main theorem has three parts.
 
 **Theorem 1.1 of the paper.** Let $X_i$ be any member of the sequence.
 
 1. There is a normally framed oriented torus in $X_i$ with this property: take $j$ pairs of parallel copies of the torus, one copy of each orientation in every pair. For $j \ge 0$ these surfaces give **linearly independent classes** in the ordinary rational $\mathfrak{gl}_2$ skein lasagna module of $X_i$.
-2. For every oriented smooth homotopy 4-sphere $S$, the manifold $X_i \mathbin{\#} S$ is homeomorphic to $S^4$ and **is not diffeomorphic to it**. Every handle decomposition of $X_i \mathbin{\#} S$ contains a 1-handle and a 3-handle. This includes $X_i$ itself.
+2. For every oriented smooth homotopy 4-sphere $S$, the manifold $`X_i \mathbin{\#} S`$ is homeomorphic to $S^4$ and **is not diffeomorphic to it**. Every handle decomposition of $`X_i \mathbin{\#} S`$ contains a 1-handle and a 3-handle. This includes $X_i$ itself.
 3. Remove the interior of a coordinate ball from any sphere in part 2. The result is an exotic compact 4-ball that has **no smooth embedding in the standard $S^4$**.
 
 On the standard $S^4$ the same module is as small as it can be: every surface misses a point, so it lies in a 4-ball, and its class is a multiple of the empty surface. On $X_i$ one torus already gives infinitely many independent classes. That difference is the proof that $X_i$ is not the standard sphere.
@@ -50,35 +52,47 @@ These are the steps that the film shows. Each formula is from the paper.
 
 **2. The sphere.** Start with a 4-manifold $O$ whose boundary is $Y$. Attach four *bars*. Two of the bars come from the exteriors of two parallel strands of the knots $K_0$ and $K_1$, crossed with a circle. Then close the four boundary components with caps $T_j^2 \times D^2$:
 
-$$X \;=\; W \cup_{\partial W} \coprod_{j=0}^{3} \bigl(T_j^2 \times D^2\bigr) \;=\; O \cup_Y Z .$$
+```math
+X \;=\; W \cup_{\partial W} \coprod_{j=0}^{3} \bigl(T_j^2 \times D^2\bigr) \;=\; O \cup_Y Z .
+```
 
-The exterior $W$ has a free fundamental group of rank four. The four caps kill a free basis. With $\chi(X) = 2$ this makes $X(K_0, K_1)$ a homotopy 4-sphere for **every** pair of knots (Proposition 2.3).
+The exterior $W$ has a free fundamental group of rank four. The four caps kill a free basis. With $\chi(X) = 2$ this makes $`X(K_0, K_1)`$ a homotopy 4-sphere for **every** pair of knots (Proposition 2.3).
 
 **3. The torus and its squared trace.** Let a 3-dimensional cut contain $S^1 \times U$, where $U$ is a surface. A loop $\gamma$ in $U$ gives a torus $S^1 \times \gamma$. Two copies of this torus with opposite orientations give a function on the $\mathrm{PGL}_2$ characters of $\pi_1 U$:
 
-$$t(\gamma) \;=\; \operatorname{tr}(G)\,\operatorname{tr}(G^{-1}) \;=\; \frac{\operatorname{tr}(G)^2}{\det G}.$$
+```math
+t(\gamma) \;=\; \operatorname{tr}(G)\,\operatorname{tr}(G^{-1}) \;=\; \frac{\operatorname{tr}(G)^2}{\det G}.
+```
 
 Here $G$ is a matrix for the projective holonomy around $\gamma$. A scalar multiple of $G$ gives the same number, so $t$ is well defined. Where $t$ varies, the powers $1, t, t^2, \dots$ are linearly independent. The power $t^j$ is the class of $j$ torus pairs.
 
 **4. The puzzle.** Every local system on a closed homotopy sphere is trivial. So how can a trace that varies survive the gluing? The paper answers with two cuts of the same manifold. On one side the representations are matched around four circuits of strips, called *polygons*. The matching data do not vary along a rational curve through the chosen solution, but they do vary along a formal arc:
 
-$$t(u) \;=\; t_0 + t_1 u + \cdots, \qquad t_1 \text{ invertible}.$$
+```math
+t(u) \;=\; t_0 + t_1 u + \cdots, \qquad t_1 \text{ invertible}.
+```
 
 **5. The gluing.** The paper compares the closed evaluation with the cohomology of
 
-$$W^{\mathrm{fin}} \;=\; N_{\mathrm f} \otimes^{\mathbf L}_{R_{\mathrm f}} K_{\mathrm f},$$
+```math
+W^{\mathrm{fin}} \;=\; N_{\mathrm f} \otimes^{\mathbf L}_{R_{\mathrm f}} K_{\mathrm f},
+```
 
 and detects the tori through two injective maps
 
-$$\mathsf{A}_{\mathrm f} \;\hookrightarrow\; H^0_\delta N_{\mathrm f}^{+} \;\xrightarrow{\;-\otimes k_O\;}\; H^0_\delta W^{\mathrm{fin}} .$$
+```math
+\mathsf{A}_{\mathrm f} \;\hookrightarrow\; H^0_\delta N_{\mathrm f}^{+} \;\xrightarrow{\;-\otimes k_O\;}\; H^0_\delta W^{\mathrm{fin}} .
+```
 
 The powers of $t_0$ are independent in $\mathsf{A}_{\mathrm f}$, so the classes of the torus pairs are independent in $X_i$. A central tool is a theorem in annular Khovanov theory (Theorem 7.1): in the solid torus, the winding-zero heart is the tensor category of finite-dimensional graded representations of the arc group $\mathrm{PGL}_2[[u]]$.
 
 **6. Handles and balls.** For a homotopy sphere $S$, let $P(S)$ be the complex that the theory gives to its puncture. Then
 
-$$P(X_i \mathbin{\#} S) \;\simeq\; P(X_i) \otimes_{\mathbb C} P(S),$$
+```math
+P(X_i \mathbin{\#} S) \;\simeq\; P(X_i) \otimes_{\mathbb C} P(S),
+```
 
-and $H^{*}P(X_i)$ is infinite-dimensional. By the Künneth formula the cohomology of the left side is infinite-dimensional or zero. For $S^4$, and for every homotopy sphere that has a handle decomposition without 1-handles, the cohomology is one-dimensional. So $X_i \mathbin{\#} S$ is not standard and needs a 1-handle. The dual decomposition gives the 3-handle.
+and $`H^{*}P(X_i)`$ is infinite-dimensional. By the Künneth formula the cohomology of the left side is infinite-dimensional or zero. For $S^4$, and for every homotopy sphere that has a handle decomposition without 1-handles, the cohomology is one-dimensional. So $`X_i \mathbin{\#} S`$ is not standard and needs a 1-handle. The dual decomposition gives the 3-handle.
 
 ---
 
@@ -110,7 +124,7 @@ Each act opens with a headline. These are the nine headlines, in order.
 | 5 | One torus. Two orientations. One number. | A loop swept into a torus, its mirror copy, and the zoom into $\operatorname{tr}(G)^2/\det G$ | §1.2 |
 | 6 | j pairs of tori give the power t to the j. | The parabola $(1, t, t^2)$ and a box of volume 3.75 that is flat only when two values agree | §1.2, Theorem 1.1(1) |
 | 7 | A sphere has no room for a trace that varies. | A loop that shrinks; four polygons with $4+2+3+2 = 11$ slot tori; a surface of matches and a formal arc | §1.2, §2.2, §3.3 |
-| 8 | Glue the pieces. The powers survive. | $W^{\mathrm{fin}} = N_{\mathrm f} \otimes^{\mathbf L}_{R_{\mathrm f}} K_{\mathrm f}$; a solid torus and the arc group; four beads through two gates | §1.5, Theorems 7.1, 10.6, 13.1 |
+| 8 | Glue the pieces. The powers survive. | $`W^{\mathrm{fin}} = N_{\mathrm f} \otimes^{\mathbf L}_{R_{\mathrm f}} K_{\mathrm f}`$; a solid torus and the arc group; four beads through two gates | §1.5, Theorems 7.1, 10.6, 13.1 |
 | 9 | So the sphere is exotic, if the proof holds. | A connected sum; the dimension count; a 1-handle; an exotic 4-ball; the status card | §1.4, Theorem 1.1(2), (3) |
 
 The end card reads "A map of the argument, not the proof."
@@ -153,12 +167,12 @@ The full record is in [`production/`](production/README.md).
 
 - $\operatorname{tr}(G)\operatorname{tr}(G^{-1}) = \operatorname{tr}(G)^2/\det G$ for $G \in \mathrm{GL}_2$, and invariance under $G \mapsto cG$;
 - a linear relation among $1, t, \dots, t^{n-1}$ that holds at $n$ distinct values of $t$ is trivial (Vandermonde);
-- if $t(u) = t_0 + t_1 u + \cdots$ with $t_1 \ne 0$, the powers of $t$ are linearly independent;
+- if $`t(u) = t_0 + t_1 u + \cdots`$ with $t_1 \ne 0$, the powers of $t$ are linearly independent;
 - the alternating sum over the Khovanov table of $T(2,5)$ is $q^3 + q^5 + q^7 - q^{15}$;
 - a closed, simply connected 4-manifold with $\chi = 2$ is a homotopy 4-sphere;
 - the monodromy identities $(T(2)T(1))^2 = (T(1)T(2))^2 = T(1)^3 = T(0)^2 = -I$ of §2.2 of the paper;
 - the sample conic $x^2 - xy + y^2 - 2x + 1 = 0$ is equation (3.6) for $c = 1$, $h = \tfrac12$;
-- independence passes back along a linear map, and $\infty \cdot b \in \{0, \infty\}$ for dimensions.
+- independence passes back along a linear map, and $`\infty \cdot b \in \{0, \infty\}`$ for dimensions.
 
 **Quoted from the preprint as claims** (not proved, not checked): Theorem 1.1, Theorem 2.2 and Proposition 2.3, Proposition 3.2, Theorem 7.1, Theorems 10.6 and 13.1, and the tensor formula of §1.4. Section 9 of the companion lists what is not proved.
 
