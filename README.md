@@ -4,7 +4,7 @@
 
 [![Ten scenes from the film, 40 seconds: a round wire sphere and a second sphere with a sheared grid; the torus knot T(2,5) drawn on a torus; six columns of Khovanov homology rising over a grid; a lasagna filling inside a ball; a body with four bars and four torus caps; a loop swept into a torus with a mirror copy; the camera inside the fraction tr(G)² / det G; a box spanned by three arrows that goes flat and opens again; a surface of matches with a gold arc; four beads that pass through two gates.](film/exotic-four-spheres.gif)](film/exotic-four-spheres-720p.mp4)
 
-> **[Watch the film (720p, 7 min 24 s)](film/exotic-four-spheres-720p.mp4)** · **[Source paper (PDF, 177 pages)](paper.pdf)** · **[Companion paper (PDF, 9 pages)](companion/paper.pdf)** · **[Lean file](companion/Companion.lean)** · **[Manim source](production/mythos_scene.py)** · **[Run record](production/README.md)**
+> **[Watch the film (720p, 7 min 24 s)](film/exotic-four-spheres-720p.mp4)** · **[1080p60 master](https://github.com/HarleyCoops/EXOTICFOURSPHERE/releases/download/film-2026-12-04/exotic-four-spheres-1080p60.mp4)** · **[Source paper (PDF, 177 pages)](paper.pdf)** · **[Companion paper (PDF, 9 pages)](companion/paper.pdf)** · **[Lean file](companion/Companion.lean)** · **[Manim source](production/mythos_scene.py)** · **[Run record](production/README.md)**
 
 The smooth four-dimensional Poincaré conjecture says that a closed smooth 4-manifold with the homotopy type of $S^4$ is diffeomorphic to $S^4$.
 On 4 December 2026 OpenAI released a preprint that says the conjecture is **false**. It builds homotopy 4-spheres from two knots. Inside each one, a single torus gives infinitely many independent classes in an invariant made from Khovanov homology. The standard $S^4$ has only one such class.
@@ -111,7 +111,7 @@ and $`H^{*}P(X_i)`$ is infinite-dimensional. By the Künneth formula the cohomol
 
 ## The film
 
-**443.7 s, rendered at 1920 × 1080, 60 fps** (327 animations, 1,188 s of render time). The file in this repository is a 720p, 30 fps copy (28 MB). The film has no narration: captions and the camera carry the explanation.
+**443.7 s, rendered at 1920 × 1080, 60 fps** (327 animations, 1,188 s of render time). The file in this repository is a 720p, 30 fps copy (28 MB). The 1080p, 60 fps master (89 MB) is an asset of the GitHub release [`film-2026-12-04`](https://github.com/HarleyCoops/EXOTICFOURSPHERE/releases/tag/film-2026-12-04). The film has no narration: captions and the camera carry the explanation.
 
 Each act opens with a headline. These are the nine headlines, in order.
 
@@ -219,7 +219,7 @@ lake env lean ../Companion.lean
 | [`production/`](production/) | The prompt, the six stage artifacts, the Manim scene, the manifest and the validation report |
 | [`NOTICE.md`](NOTICE.md), [`LICENSE-APACHE-2.0.txt`](LICENSE-APACHE-2.0.txt) | Provenance and licence of `paper.pdf` |
 
-The 1080p, 60 fps master (89 MB) is not in the repository.
+The 1080p, 60 fps master (89 MB) is too large for the repository. It is an asset of the release [`film-2026-12-04`](https://github.com/HarleyCoops/EXOTICFOURSPHERE/releases/tag/film-2026-12-04).
 
 ---
 
