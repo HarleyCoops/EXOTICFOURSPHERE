@@ -17,6 +17,7 @@ This folder is the record of the run that made the film.
 | [`04_math_dossier.json`](04_math_dossier.json) | math director | 33 formulas in LaTeX parts, the colour cast, the numbers |
 | [`05_shot_list.json`](05_shot_list.json) | cinematographer | 118 shots |
 | [`06_scene_spec.json`](06_scene_spec.json) | scene composer | Objects, timeline, constraints, acceptance checks |
+| [`prompts/`](prompts/) | harness | The exact prompt that each stage received, and the prompts of the paper and Lean stages |
 | [`mythos_scene.py`](mythos_scene.py) | codegen | `ExoticFourSpheresJourney`, one Manim `ThreeDScene` |
 | [`validation.json`](validation.json) | harness | The static check of the scene |
 | [`manifest.json`](manifest.json) | harness | The run manifest: stages, render, companions |
@@ -34,6 +35,10 @@ The paths in `manifest.json` are paths in the cloud workspace.
 ## Before the recorded run
 
 The first version of the scene was rendered at 480p on the production PC (Windows, Manim 0.22.1) with `manim -ql`. It ran without errors. A review of its frames found seven layout defects. The operator corrected them in the scene file and rebuilt the six stage replies, so that the dossier, the shot list and the scene agree. The files here are the corrected versions. The first versions are not kept.
+
+## To change the film
+
+See [Change the film: edit the agent files](../README.md#change-the-film-edit-the-agent-files) in the root README.
 
 ## To render the film again
 

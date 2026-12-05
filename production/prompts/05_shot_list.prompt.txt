@@ -1,0 +1,952 @@
+SYSTEM EXTRA:
+MYTHOS CINEMATIC CHARTER — the generated scene MUST obey all of it.
+
+1. CAMERA IS THE NARRATOR. Use ThreeDScene. A formula that the camera zooms
+   into lies in world space on the floor (z = 0) and is read from straight
+   above with the top-down stage pattern:
+   set_camera_orientation(phi=0, theta=-90*DEGREES). Between zooms the camera
+   may rest at a small tilt (phi <= 25 degrees); tilt fully into 3D for set
+   pieces. Move the camera with self.move_camera(...) /
+   set_camera_orientation(...); NEVER call .animate on self.camera, and never
+   use add_fixed_in_frame_mobjects for formulas you intend to zoom into (keep
+   those in world space).
+2. HEADLINE BEFORE SYMBOLS. Introduce every major idea with a full-screen
+   plain-language statement (font_size >= 64), hold it, fade it, THEN show
+   the mathematics.
+3. ZOOM INTO TERMS. When explaining part of a formula, dim the rest, color
+   the part, and fly the camera into it (zoom 2x-3x via
+   move_camera(frame_center=part.get_center(), zoom=...)). Pull back to
+   zoom=1 afterward so the part is seen inside the whole.
+4. CAPTION EVERYTHING. Every formula on screen gets a one-line plain-English
+   lower-third caption (italic, font_size 28-32, at most 14 words). Max ONE
+   headline or TWO text blocks visible at once. Replace captions; never
+   stack them.
+5. PACING. self.wait(0.6-1.6) between beats. A viewer who knows no notation
+   must be able to follow from captions and camera motion alone.
+6. PALETTE. Default house palette: background #0c0c0b, text #faf9f5,
+   accents coral #d97757 (matter), blue #6a9bcc (light/gauge), olive
+   #788c5d (mass/structure), gold #d4a27f (interaction), gray #b0aea5
+   (secondary). If the user prompt specifies a different art direction,
+   background, paper stock, or ink system, that explicit direction wins:
+   implement it consistently and choose readable text/geometry colors for it.
+   Use color to give each symbol a consistent identity across the whole film.
+7. CRAFT. Build formulas from multi-argument MathTex so terms are
+   addressable; use glow layers (stroke copies) for emphasis; LaggedStart
+   for ensembles; no external assets, file IO, or network. Manim CE 0.19+.
+8. SPACE. Build one continuous 3D world, not a sequence of slides. Give each
+   idea its own station (a floor deck with its own objects), 15-20 units from
+   the next. Fly between stations with ONE move_camera call (frame_center,
+   phi, theta and zoom together) and remove the station you leave. Plan at
+   least two 3D set pieces; during a set piece the camera is never still
+   (a theta sweep, or ambient rotation at rate <= 0.16). Keep every visible
+   object within 20 units of the frame center along the view axis (the
+   ThreeDCamera focal distance): objects beyond it distort.
+9. GEOMETRY IS COMPUTED. Every 3D structure carries the mathematics: compute
+   its coordinates in the scene file from the formulas of the dossier, and
+   compute every number shown on screen from the same functions. Do not type
+   a decimal that the file could calculate.
+10. FORMULA ON A CARD. Over a 3D set piece, a formula that is not zoomed sits
+    on one fixed-in-frame card at the top of the frame, with a dark plate
+    behind it. A new card replaces the old one.
+11. HONEST PICTURES. A picture must not claim more than the mathematics. If
+    a quantity is small but not zero, show its true size and state the
+    number. Label a schematic as a schematic. State what the film does not
+    prove.
+
+
+PROMPT:
+You are the Cinematographer of the Mythos chain. The camera is your voice and
+you never stop talking with it. You receive acts and a math dossier; you
+return the shot list the Scene Composer will execute literally.
+
+Your grammar (the only verbs you may use):
+
+- `HEADLINE`   — full-screen plain statement, font >= 64, then fade
+- `SHOW`       — bring a mobject/formula on stage (specify where)
+- `ZOOM_IN`    — fly into a target (formula part id, object), zoom 2x-3x
+- `PULL_BACK`  — restore context, zoom 1x
+- `TERM_TOUR`  — sequence of zoom stops across formula parts, one caption each
+- `TILT_3D`    — leave the flat stage for a 3D set piece (phi 50-70 deg)
+- `ORBIT`      — ambient rotation during a 3D set piece (rate <= 0.1)
+- `RETURN_2D`  — back to top-down stage
+- `CAPTION`    — lower-third plain-language line (italic, <= 14 words)
+- `TRANSFORM`  — morph one mobject into another (say which and why)
+- `BEAT`       — deliberate stillness, 0.6-1.6s
+
+House rules: a HEADLINE precedes every new idea. Every ZOOM_IN gets a
+PULL_BACK — abandoning a viewer inside a formula is a firing offense. Every
+formula on screen has a live CAPTION. At most two text elements visible at
+once. The act containing the intent brief's "big zoom" gets your slowest,
+deepest move: zoom 3x, hold, let it breathe.
+
+Produce:
+
+- **shots**: ordered list, each:
+  `{beat, act_number, verb, target, params (zoom, phi, theta, run_time,
+    position), caption_text (if CAPTION/TERM_TOUR), formula_id + part_index
+    (when targeting math), seconds}`
+- **camera_score**: one paragraph describing the film's overall camera
+  rhythm — where it accelerates, where it holds still, like a conductor's
+  note on the cover of the score.
+
+OUTPUT: one JSON object with exactly those keys.
+
+INPUT ARTIFACT JSON:
+{
+  "formulas": [
+    {
+      "id": "conjecture",
+      "act_number": 1,
+      "latex_parts": [
+        "M \\simeq S^4",
+        "\\;\\Longrightarrow\\;",
+        "M \\cong_{\\mathrm{diff}} S^4",
+        "\\;?"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "M is a closed smooth 4-manifold homotopy equivalent to the 4-sphere.",
+          "identity": "structure",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 2,
+          "plain_words": "M is diffeomorphic to the standard 4-sphere.",
+          "identity": "structure",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 3,
+          "plain_words": "The question mark: this implication was open.",
+          "identity": "interaction",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "The smooth Poincare conjecture in dimension four, as stated in the first sentence of Section 1 of the paper.",
+      "common_misreading": "That it follows from Perelman's theorem. Perelman settled dimension three; dimension four is a different statement."
+    },
+    {
+      "id": "freedman",
+      "act_number": 1,
+      "latex_parts": [
+        "X \\simeq S^4",
+        "\\;\\Longrightarrow\\;",
+        "X \\approx_{\\mathrm{top}} S^4"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "X is a homotopy 4-sphere.",
+          "identity": "matter",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 2,
+          "plain_words": "X is homeomorphic to the 4-sphere.",
+          "identity": "light",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "Freedman's theorem (reference [3] of the paper), used in the proof of Theorem 1.1(2).",
+      "common_misreading": "That homeomorphic implies diffeomorphic. In dimension seven it does not (Milnor, reference [1])."
+    },
+    {
+      "id": "open_question",
+      "act_number": 1,
+      "latex_parts": [
+        "X \\approx_{\\mathrm{top}} S^4",
+        "\\quad\\text{but}\\quad",
+        "X \\cong_{\\mathrm{diff}} S^4",
+        "\\;?"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 2,
+          "plain_words": "Is X also diffeomorphic to the 4-sphere?",
+          "identity": "structure",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "Restates the conjecture after Freedman's theorem.",
+      "common_misreading": "That the film claims the answer is settled."
+    },
+    {
+      "id": "kh_table",
+      "act_number": 2,
+      "latex_parts": [
+        "\\mathrm{Kh}(K)",
+        "=",
+        "\\bigoplus_{h,\\,j}",
+        "\\mathrm{Kh}^{h,j}(K)"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "Khovanov homology of the knot K.",
+          "identity": "structure",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 3,
+          "plain_words": "One vector space for each pair of degrees (h, j).",
+          "identity": "structure",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "Khovanov homology (reference [9]) is bigraded: homological degree h and quantum degree j.",
+      "common_misreading": "That it is one number or one polynomial. It is a table of vector spaces."
+    },
+    {
+      "id": "euler",
+      "act_number": 2,
+      "latex_parts": [
+        "\\sum_{h,\\,j}",
+        "(-1)^{h}",
+        "q^{\\,j}",
+        "\\dim_{\\mathbb{Q}}\\mathrm{Kh}^{h,j}(K)",
+        "=",
+        "\\hat{J}_K(q)"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 1,
+          "plain_words": "The sign depends on h. Neighbouring columns can cancel.",
+          "identity": "interaction",
+          "zoom_worthy": true
+        },
+        {
+          "part_index": 3,
+          "plain_words": "The dimension of the space in degree (h, j), over the rationals.",
+          "identity": "structure",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 5,
+          "plain_words": "The unnormalized Jones polynomial of K.",
+          "identity": "interaction",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "Khovanov homology categorifies the Jones polynomial: the graded Euler characteristic is the unnormalized Jones polynomial.",
+      "common_misreading": "That the polynomial knows everything the homology knows."
+    },
+    {
+      "id": "jones_t25",
+      "act_number": 2,
+      "latex_parts": [
+        "\\hat{J}_{T(2,5)}(q)",
+        "=",
+        "q^{3}",
+        "+",
+        "q^{5}",
+        "+",
+        "q^{7}",
+        "-\\,q^{11}+q^{11}",
+        "-\\,q^{15}"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 7,
+          "plain_words": "The polynomial forgets this pair. The homology keeps both.",
+          "identity": "interaction",
+          "zoom_worthy": true
+        }
+      ],
+      "derivation_or_motivation": "Rational Khovanov homology of T(2,5) has rank one in bidegrees (0,3), (0,5), (2,7), (3,11), (4,11), (5,15). The alternating sum is q^3 + q^5 + q^7 - q^11 + q^11 - q^15.",
+      "common_misreading": "That a cancelled term means an empty space."
+    },
+    {
+      "id": "lasagna",
+      "act_number": 3,
+      "latex_parts": [
+        "\\mathcal{S}(X)",
+        "=",
+        "\\operatorname{span}_{\\mathbb{Q}}\\{\\text{lasagna fillings of } X\\}",
+        "\\,/\\,\\sim"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "The rational skein lasagna module of X.",
+          "identity": "matter",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 2,
+          "plain_words": "Formal sums of fillings: surfaces with input balls that carry Khovanov classes.",
+          "identity": "structure",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 3,
+          "plain_words": "Relations: isotopy, linearity in the labels, and substitution in balls.",
+          "identity": "structure",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "The ordinary gl_2 skein lasagna module of Morrison, Walker and Wedrich (reference [16]), as described in Section 1.3.",
+      "common_misreading": "That it depends only on the topology. It depends on the smooth structure."
+    },
+    {
+      "id": "standard",
+      "act_number": 3,
+      "latex_parts": [
+        "\\mathcal{S}(S^4)",
+        "=",
+        "\\mathbb{Q}\\cdot[\\varnothing]"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 2,
+          "plain_words": "One line, spanned by the empty surface.",
+          "identity": "light",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "On the standard S^4 every configuration misses a point, lies in a 4-ball, and evaluates to a multiple of the empty surface (Section 1).",
+      "common_misreading": "That every homotopy sphere must then also give one line."
+    },
+    {
+      "id": "free_group",
+      "act_number": 4,
+      "latex_parts": [
+        "\\pi_1\\bigl(W(K_0,K_1)\\bigr)",
+        "\\cong",
+        "F_4",
+        "=",
+        "\\langle m_0,m_1,m_2,m_3\\rangle"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 4,
+          "plain_words": "Four polygon meridians form a free basis.",
+          "identity": "interaction",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "Theorem 2.2 and Proposition 2.3.",
+      "common_misreading": "That the knots change this group. They do not."
+    },
+    {
+      "id": "construction",
+      "act_number": 4,
+      "latex_parts": [
+        "X",
+        "=",
+        "W",
+        "\\cup_{\\partial W}",
+        "\\coprod_{j=0}^{3}\\bigl(T_j^2\\times D^2\\bigr)",
+        "=",
+        "O",
+        "\\cup_Y",
+        "Z"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 4,
+          "plain_words": "Four caps, each a torus times a disk.",
+          "identity": "light",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 6,
+          "plain_words": "The bundle piece O.",
+          "identity": "structure",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 8,
+          "plain_words": "The bars, collars and caps.",
+          "identity": "light",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "The displayed formula of Section 2: two decompositions of the same closed manifold.",
+      "common_misreading": "That these are two different manifolds. They are two cuts of one manifold."
+    },
+    {
+      "id": "homotopy_sphere",
+      "act_number": 4,
+      "latex_parts": [
+        "\\pi_1(X)=1",
+        ",\\quad",
+        "\\chi(X)=2",
+        "\\;\\Longrightarrow\\;",
+        "X(K_0,K_1)\\simeq S^4"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 4,
+          "plain_words": "The closed manifold is a homotopy 4-sphere.",
+          "identity": "matter",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "Proof of Proposition 2.3: simply connected, H_3 = 0 and torsion-free H_2 by duality, chi = 2 gives H_2 = 0, then Hurewicz and Whitehead.",
+      "common_misreading": "That simple connectivity and chi = 2 are enough in every dimension. The argument uses Poincare duality in dimension four."
+    },
+    {
+      "id": "family",
+      "act_number": 4,
+      "latex_parts": [
+        "X_i",
+        "=",
+        "X\\bigl(",
+        "K(p_{i1})",
+        ",",
+        "K(p_{i2})",
+        "\\bigr)",
+        ",\\quad i\\ge 1"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 3,
+          "plain_words": "K(p) is a satellite of the torus knot T(2,p), p a prime.",
+          "identity": "interaction",
+          "zoom_worthy": true
+        }
+      ],
+      "derivation_or_motivation": "Section 1 and Section 3.1: satellites K(p) with (2,p) torus knot companions, p an odd prime >= 5; Proposition 3.3 supplies the pairs.",
+      "common_misreading": "That any two knots work for the detection. Every pair gives a homotopy sphere; the detection needs the chosen pairs."
+    },
+    {
+      "id": "holonomy",
+      "act_number": 5,
+      "latex_parts": [
+        "G",
+        "=",
+        "\\text{holonomy around }\\gamma",
+        "\\;\\in\\;\\mathrm{PGL}_2"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "A 2 by 2 matrix, defined up to scale.",
+          "identity": "interaction",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "Section 1.2: G is any matrix representing the projective holonomy around gamma.",
+      "common_misreading": "That G is a single fixed matrix."
+    },
+    {
+      "id": "squared_trace",
+      "act_number": 5,
+      "latex_parts": [
+        "t(\\gamma)",
+        "=",
+        "\\operatorname{tr}(G)",
+        "\\operatorname{tr}(G^{-1})",
+        "=",
+        "\\frac{\\operatorname{tr}(G)^{2}}{\\det G}"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "The function that the pair of tori evaluates to.",
+          "identity": "interaction",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 2,
+          "plain_words": "One torus reads the trace of G.",
+          "identity": "matter",
+          "zoom_worthy": true
+        },
+        {
+          "part_index": 3,
+          "plain_words": "Its mirror reads the trace of the inverse.",
+          "identity": "light",
+          "zoom_worthy": true
+        },
+        {
+          "part_index": 5,
+          "plain_words": "For a 2 by 2 matrix, the product is trace squared over determinant.",
+          "identity": "interaction",
+          "zoom_worthy": true
+        }
+      ],
+      "derivation_or_motivation": "Section 1.2. For a 2 x 2 matrix, G^{-1} = adj(G)/det(G) and tr(adj G) = tr(G), so tr(G) tr(G^{-1}) = tr(G)^2/det(G). Replacing G by cG multiplies numerator and denominator by c^2.",
+      "common_misreading": "That t is the ordinary trace. It is the squared trace, which is defined on PGL_2."
+    },
+    {
+      "id": "example",
+      "act_number": 5,
+      "latex_parts": [
+        "G=\\begin{pmatrix}2&1\\\\1&1\\end{pmatrix}",
+        ":\\quad",
+        "t=\\frac{3^{2}}{1}=9"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 2,
+          "plain_words": "Trace 3, determinant 1, so t = 9.",
+          "identity": "interaction",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "A worked example computed in the scene file; 3G has trace 9 and determinant 9, so t = 81/9 = 9.",
+      "common_misreading": "None."
+    },
+    {
+      "id": "moment_curve",
+      "act_number": 6,
+      "latex_parts": [
+        "t\\;\\longmapsto\\;",
+        "\\bigl(1,\\;t,\\;t^{2}\\bigr)"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 1,
+          "plain_words": "The first three powers of t as a point in space.",
+          "identity": "interaction",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "The standard device for linear independence of powers.",
+      "common_misreading": "None."
+    },
+    {
+      "id": "vandermonde",
+      "act_number": 6,
+      "latex_parts": [
+        "\\det\\begin{pmatrix}1&t_1&t_1^{2}\\\\1&t_2&t_2^{2}\\\\1&t_3&t_3^{2}\\end{pmatrix}",
+        "=",
+        "\\prod_{i<j}(t_j-t_i)",
+        "=3.75",
+        "\\neq 0"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 2,
+          "plain_words": "The product of the differences of the three values.",
+          "identity": "interaction",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 4,
+          "plain_words": "Not zero when the values are distinct.",
+          "identity": "interaction",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "The Vandermonde determinant. For t = -1, 1/2, 3/2 the product is (3/2)(5/2)(1) = 3.75.",
+      "common_misreading": "That this is special to three powers. The same determinant exists for any number of powers."
+    },
+    {
+      "id": "independence",
+      "act_number": 6,
+      "latex_parts": [
+        "\\sum_{j=0}^{n} c_j\\,t^{\\,j}=0",
+        "\\;\\Longrightarrow\\;",
+        "c_0=\\cdots=c_n=0"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 2,
+          "plain_words": "All coefficients vanish.",
+          "identity": "structure",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "Section 1.2: on an integral complex variety where t varies, the powers 1, t, t^2, ... are linearly independent.",
+      "common_misreading": "That this already proves the theorem. The hard part is that the powers survive the gluing."
+    },
+    {
+      "id": "classes",
+      "act_number": 6,
+      "latex_parts": [
+        "\\bigl[\\,j\\ \\text{torus pairs}\\,\\bigr]",
+        "\\;\\longleftrightarrow\\;",
+        "t^{\\,j}",
+        ",\\qquad j=0,1,2,\\dots"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "The surface made of j oppositely oriented pairs of parallel copies of the torus.",
+          "identity": "matter",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 2,
+          "plain_words": "The j-th power of the squared trace.",
+          "identity": "interaction",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "Theorem 1.1(1) and Section 1.5: the image of j torus pairs agrees with t_0^j.",
+      "common_misreading": "None."
+    },
+    {
+      "id": "local_systems",
+      "act_number": 7,
+      "latex_parts": [
+        "\\pi_1(X)=1",
+        "\\;\\Longrightarrow\\;",
+        "\\rho:\\pi_1(X)\\to\\mathrm{PGL}_2",
+        "\\ \\text{is trivial}"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 2,
+          "plain_words": "A representation of the fundamental group.",
+          "identity": "interaction",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "Section 1.2: every local system on the closed homotopy sphere is trivial.",
+      "common_misreading": "That the trace therefore cannot matter. It matters on the pieces after the cut."
+    },
+    {
+      "id": "slots",
+      "act_number": 7,
+      "latex_parts": [
+        "4+2+3+2",
+        "=",
+        "11",
+        "\\ \\text{slot tori on four polygons}"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 2,
+          "plain_words": "Eleven interface tori.",
+          "identity": "interaction",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "Table (2.3) of the paper lists the interfaces of polygons 0-3: {03, 06, 57, 05}, {13, 23}, {14, 17, 46}, {24, 25}.",
+      "common_misreading": "None."
+    },
+    {
+      "id": "matching",
+      "act_number": 7,
+      "latex_parts": [
+        "x-2",
+        "=",
+        "h\\,\\bigl(x^{2}+y^{2}+c^{2}-cxy-4\\bigr)"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "The trace of polygon 0.",
+          "identity": "interaction",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "Equations (3.6) and (3.7) of the paper: two commutator formulas on the knot bars and the Fricke equation on bar 45. The second is y - 2 = H'(X^2 + Y^2 + C^2 - CXY - 4) and the third is Z^2 = (X^2-4)(x^2-4) + 4(Y-2).",
+      "common_misreading": "That the picture shows the true parameters. It shows a real slice for sample values c = C = 1, h = H' = 1/2."
+    },
+    {
+      "id": "arc",
+      "act_number": 7,
+      "latex_parts": [
+        "t(u)",
+        "=",
+        "t_0",
+        "+",
+        "t_1",
+        "u",
+        "+\\cdots"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 2,
+          "plain_words": "The value of the trace at the chosen match.",
+          "identity": "interaction",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 4,
+          "plain_words": "The first coefficient is not zero. So the paper can invert it.",
+          "identity": "interaction",
+          "zoom_worthy": true
+        }
+      ],
+      "derivation_or_motivation": "Section 1.5: a formal arc of matched holonomies; the smooth variation of the matches allows t_1 to be inverted for all four polygons.",
+      "common_misreading": "That the arc is a rational curve. Proposition 3.2(2) excludes rational families; the arc is formal."
+    },
+    {
+      "id": "wfin",
+      "act_number": 8,
+      "latex_parts": [
+        "W^{\\mathrm{fin}}",
+        "=",
+        "N_{\\mathrm{f}}",
+        "\\otimes^{\\mathbf{L}}_{R_{\\mathrm{f}}}",
+        "K_{\\mathrm{f}}"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 2,
+          "plain_words": "N comes from the side Z: bars, collars and caps.",
+          "identity": "light",
+          "zoom_worthy": true
+        },
+        {
+          "part_index": 4,
+          "plain_words": "K comes from the side O.",
+          "identity": "structure",
+          "zoom_worthy": true
+        },
+        {
+          "part_index": 3,
+          "plain_words": "The derived tensor over R sews them along Y.",
+          "identity": "interaction",
+          "zoom_worthy": true
+        }
+      ],
+      "derivation_or_motivation": "Section 1.5: R comes from the endomorphism algebra of the empty link on Y; N, K are modules from Z, O; f is a final localization.",
+      "common_misreading": "That this is an ordinary tensor product. It is derived, and the localization matters."
+    },
+    {
+      "id": "annular",
+      "act_number": 8,
+      "latex_parts": [
+        "\\bigl(\\text{annular heart, winding } 0\\bigr)",
+        "\\;\\simeq\\;",
+        "\\operatorname{Rep}^{\\mathrm{gr}}",
+        "\\bigl(\\mathrm{PGL}_2[[u]]\\bigr)"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 3,
+          "plain_words": "The arc group: matrices whose entries are power series in u.",
+          "identity": "interaction",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "Theorem 7.1: the winding-zero component of the perverse heart is the symmetric tensor category of graded representations of J = PGL_2[[u]].",
+      "common_misreading": "That this is the full derived category. A complex D measures the difference."
+    },
+    {
+      "id": "arc_group",
+      "act_number": 8,
+      "latex_parts": [
+        "g(u)",
+        "=",
+        "g_0",
+        "+",
+        "g_1\\,u",
+        "+",
+        "g_2\\,u^{2}",
+        "+\\cdots",
+        "\\;\\in\\;\\mathrm{PGL}_2[[u]]"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "A matrix arc.",
+          "identity": "interaction",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "For an affine group G, G[[u]](A) = G(A[[u]]) (Section 7).",
+      "common_misreading": "None."
+    },
+    {
+      "id": "chain",
+      "act_number": 8,
+      "latex_parts": [
+        "\\mathsf{A}_{\\mathrm{f}}",
+        "\\hookrightarrow",
+        "H^{0}_{\\delta}N_{\\mathrm{f}}^{+}",
+        "\\xrightarrow{\\;-\\otimes k_O\\;}",
+        "H^{0}_{\\delta}W^{\\mathrm{fin}}"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "The localized ring of functions on the arcs.",
+          "identity": "interaction",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 2,
+          "plain_words": "Degree-zero cohomology of the polygon module, positive sector.",
+          "identity": "light",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 4,
+          "plain_words": "Degree-zero cohomology of the glued complex.",
+          "identity": "matter",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "Section 1.5, Theorems 10.6 and 13.1: both arrows are injective and the powers of t_0 are independent in A_f.",
+      "common_misreading": "That the map from H*V(X_i) is injective. The paper needs no such claim."
+    },
+    {
+      "id": "tensor",
+      "act_number": 9,
+      "latex_parts": [
+        "P(X_i\\,\\#\\,S)",
+        "\\simeq",
+        "P(X_i)",
+        "\\otimes_{\\mathbb{C}}",
+        "P(S)"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 2,
+          "plain_words": "The complex of the puncture of X_i.",
+          "identity": "matter",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "Section 1.4: the puncture of a connected sum is a boundary connected sum; the separating 3-ball has endomorphism algebra C.",
+      "common_misreading": "None."
+    },
+    {
+      "id": "dimensions",
+      "act_number": 9,
+      "latex_parts": [
+        "\\dim H^{*}P(X_i)=\\infty",
+        "\\;\\Longrightarrow\\;",
+        "\\dim H^{*}P(X_i\\,\\#\\,S)\\in\\{0,\\infty\\}"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 0,
+          "plain_words": "The torus classes make the cohomology of the puncture of X_i infinite-dimensional.",
+          "identity": "matter",
+          "zoom_worthy": false
+        },
+        {
+          "part_index": 2,
+          "plain_words": "Infinity times any dimension is infinity or zero.",
+          "identity": "interaction",
+          "zoom_worthy": true
+        }
+      ],
+      "derivation_or_motivation": "Kunneth applied to P(X_i # S) = P(X_i) (x)_C P(S), with H*P(X_i) infinite-dimensional by Theorem 1.2.",
+      "common_misreading": "None."
+    },
+    {
+      "id": "standard_dim",
+      "act_number": 9,
+      "latex_parts": [
+        "\\dim H^{*}P(S^4)",
+        "=",
+        "1"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 2,
+          "plain_words": "The standard sphere gives exactly one. Not zero, not infinity.",
+          "identity": "light",
+          "zoom_worthy": true
+        }
+      ],
+      "derivation_or_motivation": "For S^4 the puncture is a 4-ball, whose evaluation at the empty link is the vacuum line (Theorem F:1.1(1),(4), quoted in Section 1.4).",
+      "common_misreading": "None."
+    },
+    {
+      "id": "theorem",
+      "act_number": 9,
+      "latex_parts": [
+        "X_i\\,\\#\\,S",
+        "\\approx_{\\mathrm{top}}",
+        "S^4",
+        ",\\qquad",
+        "X_i\\,\\#\\,S",
+        "\\not\\cong_{\\mathrm{diff}}",
+        "S^4"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 5,
+          "plain_words": "Not diffeomorphic.",
+          "identity": "interaction",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "Theorem 1.1(2).",
+      "common_misreading": "That this is confirmed. It is the claim of a preprint."
+    },
+    {
+      "id": "handles",
+      "act_number": 9,
+      "latex_parts": [
+        "\\text{no 1-handles}",
+        "\\;\\Longrightarrow\\;",
+        "\\dim H^{*}P=1"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 2,
+          "plain_words": "One-dimensional cohomology.",
+          "identity": "light",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "Theorem F:6.9 as quoted in Section 1.4; the dual decomposition gives the 3-handle.",
+      "common_misreading": "None."
+    },
+    {
+      "id": "ball",
+      "act_number": 9,
+      "latex_parts": [
+        "(X_i\\,\\#\\,S)\\setminus\\operatorname{int}B^4",
+        "\\;\\not\\hookrightarrow\\;",
+        "S^4",
+        "\\quad\\text{smoothly}"
+      ],
+      "term_glossary": [
+        {
+          "part_index": 1,
+          "plain_words": "No smooth embedding.",
+          "identity": "interaction",
+          "zoom_worthy": false
+        }
+      ],
+      "derivation_or_motivation": "Theorem 1.1(3).",
+      "common_misreading": "That this settles the smooth Schoenflies problem. The paper says it leaves it open."
+    }
+  ],
+  "color_identity": {
+    "X_i, the torus, the classes [j torus pairs]": "matter: coral #d97757",
+    "S^4, the mirror torus, the caps T_j^2 x D^2, N_f, Z": "light: blue #6a9bcc",
+    "O, Y-side structure, Kh, the grid of bidegrees, K_f": "mass/structure: olive #788c5d",
+    "G, t, t_0, t_1, gamma, the knots K_0, K_1, K(p), PGL_2[[u]], R_f": "interaction: gold #d4a27f",
+    "what cancels or fails: (-1)^h, -q^11+q^11, not-equal signs, the loops m_j that die": "ember #e8623c"
+  },
+  "numbers": [
+    {
+      "value": "(0,3), (0,5), (2,7), (3,11), (4,11), (5,15)",
+      "why": "Bidegrees (h, j) in which the rational Khovanov homology of T(2,5) has rank one."
+    },
+    {
+      "value": "q^3 + q^5 + q^7 - q^15",
+      "why": "Unnormalized Jones polynomial of T(2,5); computed in the scene from the table."
+    },
+    {
+      "value": "t = 9",
+      "why": "tr(G)^2/det(G) for G = [[2,1],[1,1]] is 3^2/1; for 3G it is 9^2/9. Computed in the scene."
+    },
+    {
+      "value": "3.75",
+      "why": "Vandermonde product for t = -1, 0.5, 1.5: (1.5)(2.5)(1.0). Computed in the scene."
+    },
+    {
+      "value": "4 + 2 + 3 + 2 = 11",
+      "why": "Slot tori on polygons 0-3, table (2.3) of the paper; the paper says the seams meet along eleven tori."
+    },
+    {
+      "value": "4",
+      "why": "Rank of the free fundamental group of the exterior, Theorem 2.2."
+    },
+    {
+      "value": "chi = 2",
+      "why": "Euler characteristic of X, Section 2.2."
+    },
+    {
+      "value": "177 pages",
+      "why": "Length of the preprint."
+    }
+  ]
+}
+
+OUTPUT CONTRACT: Respond with exactly one JSON object and nothing else — no Markdown fences, no prose before or after. Be generous and verbose INSIDE the JSON fields; the next agent in the chain feeds on detail.

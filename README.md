@@ -142,18 +142,7 @@ The scene file computes these objects from formulas, and it asserts the mathemat
 
 These pictures are schematics, and the film says so: a 2-sphere stands for a 4-manifold; the lasagna filling; the body with four bars and four caps; the two sides $O$ and $Z$; the beads and gates.
 
-### How it was made
-
-- The input was one prompt and the paper. The prompt is in [`production/prompt.txt`](production/prompt.txt), without changes.
-- The pipeline is [Math-To-Manim](https://github.com/HarleyCoops/Math-To-Manim) at commit [`d0ab49f`](https://github.com/HarleyCoops/Math-To-Manim/commit/d0ab49fa73e887f51fd0568ba1667f109b9fde11), cloned and not changed.
-- A Claude Fable 5.2 session answered the six Mythos stages and codegen through `scripts/operate_mythos_chain.py`. The harness validated each reply: the six JSON contracts, the Python syntax tree, each LaTeX fragment and the charter rules.
-- Codegen wrote one Manim `ThreeDScene`, `ExoticFourSpheresJourney` (1,144 lines). The static check passed on the first attempt.
-- A 480p test render on the production PC showed seven layout defects: a deck edge in the formula shots, two columns that overlapped, the knot partly outside the frame, a label column at the frame edge, a sheet seen edge-on, a formula too small to read, and a curve behind the formula card. The operator corrected the scene file and rebuilt the stage replies before the recorded run.
-- The harness rendered 327 animations at 1920 × 1080, 60 fps, in 1,188 seconds, on a cloud Linux workspace set up with the pipeline's `scripts/bootstrap-render.sh`.
-- The companion stages built the paper with pdflatex (9 pages) and checked the Lean file with Lean 4.33.1 and Mathlib `0df444a` (no `sorry`, 0 warnings).
-- Known flaws: in a few shots the outgoing caption is still visible under the incoming one for half a second; the labels $(0,3)$ and $(0,5)$ in act 2 are close together; the knots on the two bars in act 4 are coils, not the satellite knots $K(p)$.
-
-The full record is in [`production/`](production/README.md).
+The run that made the film is described in [The run](#the-run). To change the film, see [Change the film](#change-the-film-edit-the-agent-files).
 
 ---
 
@@ -209,6 +198,198 @@ lake env lean ../Companion.lean
 
 ---
 
+## The run
+
+One run of the Math-To-Manim Mythos chain made the film, the companion paper and the Lean check. The record is in [`production/`](production/README.md).
+
+### The chain
+
+```text
+prompt.txt + paper.pdf
+   |
+   v
+01 intent -> 02 knowledge map -> 03 curriculum -> 04 math dossier -> 05 shot list -> 06 scene spec
+   |                                                                                     |
+   |   each reply is one JSON file; the harness validates it and builds the next prompt  |
+   v                                                                                     v
+07 codegen: mythos_scene.py  ->  static check  ->  Manim render  ->  film
+                                                        |
+                                                        v
+                                companions: paper.tex -> pdflatex,  Companion.lean -> Lean + Mathlib
+```
+
+Each agent has a charter in the pipeline (`src/mythos/agents/*.md`). The prompt of a stage is its charter, the JSON reply of the stage before it, and an output contract. The Cinematic Charter (11 rules) goes with every prompt. The exact prompts of this run are in [`production/prompts/`](production/prompts/).
+
+### What each stage wrote
+
+| Stage | Agent | File | Size | Content |
+|---|---|---|---|---|
+| 1 | Intent | [`01_intent.json`](production/01_intent.json) | 3.9 kB | The core claim, the audience, the scope (10 items in, 6 out), the big zoom |
+| 2 | Cartographer | [`02_knowledge_map.json`](production/02_knowledge_map.json) | 6.9 kB | 16 concepts, 19 prerequisite edges, a spine of 13 |
+| 3 | Curriculum | [`03_curriculum.json`](production/03_curriculum.json) | 7.6 kB | 9 acts, each with a question, a headline and a payoff |
+| 4 | Math director | [`04_math_dossier.json`](production/04_math_dossier.json) | 27.6 kB | 33 formulas as ordered LaTeX parts, a glossary for each part, the colour cast, 8 numbers |
+| 5 | Cinematographer | [`05_shot_list.json`](production/05_shot_list.json) | 30.6 kB | 118 shots with verb, target, caption, camera values and seconds |
+| 6 | Scene composer | [`06_scene_spec.json`](production/06_scene_spec.json) | 44.0 kB | The objects, the resolved timeline, 8 constraints, 8 acceptance checks |
+| 7 | Codegen | [`mythos_scene.py`](production/mythos_scene.py) | 62.9 kB | `ExoticFourSpheresJourney`, 1,144 lines, one `ThreeDScene` |
+
+### Timeline
+
+| Step | Where | Result |
+|---|---|---|
+| Read the paper | cloud workspace | Sections 1 and 2 in full, parts of 3, and the statements of Theorems 7.1, 10.6 and 13.1. About 25 of 177 pages |
+| Write the six stage replies and the scene | operator session (Claude Fable 5.2) | The harness accepted all seven on the first pass |
+| Test render, `manim -ql` (854 × 480, 15 fps) | production PC, Windows, Manim 0.22.1 | 324 animations, 446.9 s of film, no errors |
+| Frame review | operator | Seven layout defects: a deck edge in the formula shots, two columns that overlapped, the knot partly outside the frame, a label column at the frame edge, a sheet seen edge-on, a formula too small to read, a curve behind the formula card |
+| Correct the scene and rebuild the stage replies | operator | The dossier, the shot list and the scene agree again |
+| Dry run, `manim --dry_run` | cloud workspace, Linux, 2 CPU cores | 327 animations, no errors |
+| Recorded run, `operate_mythos_chain.py --render -q h --companions paper,lean` | cloud workspace | Started 03:27:46 UTC, completed 03:47:46 UTC, 5 December 2026 |
+| Render | cloud workspace | 327 animations, 26,619 frames at 1920 × 1080, 60 fps, in 1,188.3 s. The film is 443.65 s and 89.4 MB |
+| Paper build | cloud workspace | pdflatex, 9 pages, no undefined references |
+| Lean check | cloud workspace | `lake env lean`, Lean 4.33.1, Mathlib `0df444a`, 0 warnings |
+
+### What the record does not have
+
+- **No token counts and no event trace.** An operator session answered the stages, so the harness made no model calls and wrote no `events.jsonl`. The prompts and the replies are kept, but not the reasoning between them.
+- **No first versions.** The files in `production/` are the corrected versions. The first versions of the scene and of the stage replies are not kept.
+- **No review by a second agent or by a person.** The frame review was done by the same session that wrote the scene.
+- The recorded run was made in the cloud workspace because the production PC was not reachable for about 25 minutes. The pipeline commit and the scene are the same on the two machines.
+- Known flaws of the film: in a few shots the outgoing caption is still visible under the incoming one for half a second; the labels $(0,3)$ and $(0,5)$ in act 2 are close together; the knots on the two bars in act 4 are coils, not the satellite knots $K(p)$.
+
+---
+
+## Change the film: edit the agent files
+
+Everything that the film says or shows is in the files of [`production/`](production/). You can change a caption, a formula, a colour, the order of the acts or the whole emphasis of the film. This section is for the authors of the paper and for any other reader who wants a different film.
+
+**The rule to know first:** Manim renders `mythos_scene.py`. The six JSON files are the plan that the scene was written from. A change in a JSON file changes the film only after the scene is written again from it, by a model or by hand. The harness checks the form of each file. It does not check that the scene agrees with the plan.
+
+### Which file holds what
+
+| You want to change | File | Field |
+|---|---|---|
+| What the film claims, who it is for, what is in and out, the length | `01_intent.json` | `core_claim`, `audience`, `scope.in`, `scope.out`, `duration_seconds`, `the_big_zoom` |
+| Which concepts the film teaches and in what order | `02_knowledge_map.json` | `nodes[]` (`name`, `why_needed`, `assumed`, `visual_seed`), `edges`, `spine` |
+| The acts, their headlines and their questions | `03_curriculum.json` | `acts[]` (`title`, `opening_question`, `headline`, `narrative`, `payoff`, `estimated_seconds`) |
+| A formula, the words for one term of it, the colour of a symbol, a number | `04_math_dossier.json` | `formulas[]` (`latex_parts`, `term_glossary`, `common_misreading`), `color_identity`, `numbers` |
+| A caption, a camera move, a zoom factor, the time of a shot | `05_shot_list.json` | `shots[]` (`verb`, `target`, `caption_text`, `params`, `seconds`) |
+| The objects on stage, the palette, the acceptance checks | `06_scene_spec.json` | `objects[]`, `palette`, `timeline[]`, `constraints`, `acceptance` |
+| The geometry and the numbers that are computed | `mythos_scene.py` | the constants above the scene class: `KH_T25`, `G_EX`, `T_VALS`, `POLYGON_SLOTS`, `C_S`, `H_S`, the palette |
+
+Each formula is a list of LaTeX parts, for example `["t(\\gamma)", "=", "\\operatorname{tr}(G)", "\\operatorname{tr}(G^{-1})", "=", "\\frac{\\operatorname{tr}(G)^{2}}{\\det G}"]`. The camera can zoom into a part by its index. If you add or remove a part, the indexes in the shot list and in the scene change too.
+
+### Set-up
+
+```bash
+git clone https://github.com/HarleyCoops/EXOTICFOURSPHERE.git
+git clone https://github.com/HarleyCoops/Math-To-Manim.git
+cd Math-To-Manim && git checkout d0ab49fa73e887f51fd0568ba1667f109b9fde11
+bash scripts/bootstrap-render.sh        # Manim, LaTeX, ffmpeg, a virtual environment in .venv
+```
+
+### Way 1: a small change by hand
+
+Use this for a caption, a colour or a number.
+
+1. Change the field in the JSON file. A caption is in three places: `05_shot_list.json`, `06_scene_spec.json` and `mythos_scene.py`. Change it in all three.
+2. Run the operator script on the folder. It validates the six files and the scene again, and it renders a draft:
+
+```bash
+.venv/bin/python scripts/operate_mythos_chain.py ../EXOTICFOURSPHERE/production --render -q l
+```
+
+3. Look at the draft in `runs/mythos/<run id>/media/`. Then render with `-q h` for 1080p.
+
+The scene file checks its own mathematics when it starts. If you change `G_EX`, `T_VALS` or the Khovanov table to values that do not agree with the formulas, an `assert` stops the render and names the line.
+
+### Way 2: change the plan and let a model write the rest
+
+Use this for a new act, a different emphasis or a different audience.
+
+1. Change an early file, for example the `scope` in `01_intent.json` or an act in `03_curriculum.json`.
+2. Delete each later file: the JSON files with a higher number, and `mythos_scene.py`.
+3. Run the operator script. It stops at the first file that is not there and writes the full prompt for that stage to `NEXT_PROMPT.txt`:
+
+```bash
+.venv/bin/python scripts/operate_mythos_chain.py ../EXOTICFOURSPHERE/production
+#   [operator] reply needed: save it as .../production/05_shot_list.json
+#   [operator] prompt written to .../production/NEXT_PROMPT.txt
+```
+
+4. Give `NEXT_PROMPT.txt` to a model, or answer it yourself. Save the reply with the file name that the script gave. Run the script again. Repeat until the scene is there, then add `--render`.
+
+The prompt contains your changed file, so each later stage follows your change.
+
+### Way 3: a new run from the prompt
+
+Change [`production/prompt.txt`](production/prompt.txt) and let the pipeline's model backend do all the stages. This needs a signed-in `claude` CLI. The result is a different film each time.
+
+```bash
+.venv/bin/math-to-manim-mythos run --brief-file ../EXOTICFOURSPHERE/production/prompt.txt --render -q h --companions paper,lean
+```
+
+### What the harness accepts and rejects
+
+- Each JSON file must be one non-empty object. `04_math_dossier.json` must have at least one formula. `05_shot_list.json` must have at least 8 shots.
+- The scene must be valid Python with one class whose base name ends in `Scene`. Each LaTeX fragment must have balanced braces and environments, and each `\frac` must have its two arguments. The scene must not animate `self.camera`.
+- A caption has at most 14 words. That is a rule of the charter. The harness does not count the words, so count them yourself.
+- The harness does not judge the mathematics. If you are an author of the paper and a picture or a sentence is wrong, the fastest correction is an issue in this repository with the file, the field and the correct statement.
+
+---
+
+## The RL experiment and M2M Studio
+
+This repository is also a data point for an experiment in the Math-To-Manim project: can a small open model learn to write and repair Manim scenes from the records of runs like this one?
+
+### What exists now, in the pipeline repository
+
+| Part | Where | State |
+|---|---|---|
+| Code-repair environment | [`docs/PRIME_INTELLECT_RL.md`](https://github.com/HarleyCoops/Math-To-Manim/blob/d0ab49fa73e887f51fd0568ba1667f109b9fde11/docs/PRIME_INTELLECT_RL.md) | Built for an earlier version of the pipeline; its package is now in `archive/`. A Verifiers environment, hub id `harleycooper/math-to-manim`. The model gets a prompt, a scene spec, the generated code and the validation evidence, and returns corrected code. The reward is static: the tag, the JSON shape, the Python parse, the scene class, no unsafe calls, the expected mathematical terms, a text-crowding estimate |
+| Visual-improvement environment | [`environments/m2m2_visual_improvement/`](https://github.com/HarleyCoops/Math-To-Manim/tree/d0ab49fa73e887f51fd0568ba1667f109b9fde11/environments/m2m2_visual_improvement) | Built. A multimodal policy gets a fixed educational contract, the scene files and the baseline frames. It returns one typed visual revision, which is rendered and compared with the baseline |
+| Experiment ledger | [`experiments/prime_rl/`](https://github.com/HarleyCoops/Math-To-Manim/tree/d0ab49fa73e887f51fd0568ba1667f109b9fde11/experiments/prime_rl) | A capability preflight only. The repository at this commit records no training result |
+| Trace capture | [`src/mythos/trace.py`](https://github.com/HarleyCoops/Math-To-Manim/blob/d0ab49fa73e887f51fd0568ba1667f109b9fde11/src/mythos/trace.py) | Built. One JSONL event for each model call, tool call, code version, render attempt, QA check and repair loop. Keys, tokens, home paths, user names and e-mail addresses are removed before an event is written |
+| Motion profile | `math-to-manim-mythos run --profile motion` | Built. A second set of charters for motion-design briefs, with a render, look, repair loop of at most 4 rounds |
+
+### What is planned
+
+These are plans of the project owner. They are not results.
+
+- An environment in the OpenEnv format on a Hugging Face Space, with the render as part of the reward, not only static checks.
+- A first policy from a Qwen coder model of about 7 to 8 billion parameters, trained on the pipeline's traces with that visual reward. A smaller model comes after it.
+- A public trace dataset: one animation for each brief of a public motion-design benchmark, with each agent call, code change and repair loop. Failed runs are part of it.
+
+### What this run adds to the experiment
+
+- **Seven prompt and reply pairs** on a hard, new paper: [`production/prompts/`](production/prompts/) and the files beside it. Each pair is one training example for one agent role.
+- **A scene that renders**, with the harness verdict (`validation.json`, `manifest.json`). A render that completes is the first reward signal.
+- **A labelled repair.** The seven layout defects in [The run](#the-run) are the kind of signal that the visual-improvement environment is built for: the same film before and after, with the reason for each change. The limit is that the first version of the scene is not kept, so this run gives the list of defects but not the before and after code. Later runs must keep each code version.
+- **A check that a machine can make.** `Companion.lean` gives a reward that needs no judge: the file compiles or it does not.
+
+### M2M Studio as the tool to build RL experiments
+
+Studio is the next pipeline in Math-To-Manim (`src/studio/`). In place of free Python, its agents write a **SceneSpec**: one typed JSON file that names objects, cameras and shots. Code turns the SceneSpec into Manim shots and Blender shots.
+
+Built now:
+
+- `math-to-manim-studio run "<question>"` makes a short film from a question with two agents, a Director and a Spec Author.
+- `math-to-manim-studio film SPEC` renders a SceneSpec with no agents. `render-shot` renders one shot. `compare` renders one shot in Manim and in Blender from the same camera.
+- `math-to-manim-studio doctor` measures the seconds for each frame on the machine and writes them to a lock file.
+- Expressions in a SceneSpec go through an allow-list of arithmetic and named functions. A SceneSpec cannot run code.
+
+These properties are the reason that Studio is the planned base for RL experiments:
+
+- **A safe action.** A policy that writes a SceneSpec cannot run code on the machine that renders it. A policy that writes Python can.
+- **A typed action.** A wrong field is rejected before a render starts. That gives a cheap first reward.
+- **A small unit.** One shot renders in seconds. A reward for each shot is possible. A reward for a 7-minute film is not practical in a training loop.
+- **A measured cost.** The doctor's seconds for each frame give the price of a rollout before the experiment starts.
+- **Two engines.** The same action can be scored in Manim and in Blender, which shows if a policy learned the scene or only one renderer.
+
+Not built: a `train` command, a critic that looks at each shot, objects that move in a SceneSpec, and three.js as the third engine. The Studio command line names `train` as a later milestone.
+
+The film in this repository was made with the Mythos chain, not with Studio. A SceneSpec cannot yet express this film: it has moving objects, formula zooms and computed surfaces.
+
+---
+
 ## Repository layout
 
 | Path | Content |
@@ -216,7 +397,7 @@ lake env lean ../Companion.lean
 | [`paper.pdf`](paper.pdf) | The source preprint, 177 pages, without changes |
 | [`film/`](film/) | The film (720p), the preview GIF, the contact sheet, a poster frame |
 | [`companion/`](companion/) | `paper.pdf`, `paper.tex`, `Companion.lean`, and the Lake project in `lean/` |
-| [`production/`](production/) | The prompt, the six stage artifacts, the Manim scene, the manifest and the validation report |
+| [`production/`](production/) | The prompt, the six stage artifacts, the stage prompts, the Manim scene, the manifest and the validation report |
 | [`NOTICE.md`](NOTICE.md), [`LICENSE-APACHE-2.0.txt`](LICENSE-APACHE-2.0.txt) | Provenance and licence of `paper.pdf` |
 
 The 1080p, 60 fps master (89 MB) is too large for the repository. It is an asset of the release [`film-2026-12-04`](https://github.com/HarleyCoops/EXOTICFOURSPHERE/releases/tag/film-2026-12-04).

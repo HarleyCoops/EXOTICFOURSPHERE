@@ -1,0 +1,185 @@
+SYSTEM EXTRA:
+MYTHOS CINEMATIC CHARTER — the generated scene MUST obey all of it.
+
+1. CAMERA IS THE NARRATOR. Use ThreeDScene. A formula that the camera zooms
+   into lies in world space on the floor (z = 0) and is read from straight
+   above with the top-down stage pattern:
+   set_camera_orientation(phi=0, theta=-90*DEGREES). Between zooms the camera
+   may rest at a small tilt (phi <= 25 degrees); tilt fully into 3D for set
+   pieces. Move the camera with self.move_camera(...) /
+   set_camera_orientation(...); NEVER call .animate on self.camera, and never
+   use add_fixed_in_frame_mobjects for formulas you intend to zoom into (keep
+   those in world space).
+2. HEADLINE BEFORE SYMBOLS. Introduce every major idea with a full-screen
+   plain-language statement (font_size >= 64), hold it, fade it, THEN show
+   the mathematics.
+3. ZOOM INTO TERMS. When explaining part of a formula, dim the rest, color
+   the part, and fly the camera into it (zoom 2x-3x via
+   move_camera(frame_center=part.get_center(), zoom=...)). Pull back to
+   zoom=1 afterward so the part is seen inside the whole.
+4. CAPTION EVERYTHING. Every formula on screen gets a one-line plain-English
+   lower-third caption (italic, font_size 28-32, at most 14 words). Max ONE
+   headline or TWO text blocks visible at once. Replace captions; never
+   stack them.
+5. PACING. self.wait(0.6-1.6) between beats. A viewer who knows no notation
+   must be able to follow from captions and camera motion alone.
+6. PALETTE. Default house palette: background #0c0c0b, text #faf9f5,
+   accents coral #d97757 (matter), blue #6a9bcc (light/gauge), olive
+   #788c5d (mass/structure), gold #d4a27f (interaction), gray #b0aea5
+   (secondary). If the user prompt specifies a different art direction,
+   background, paper stock, or ink system, that explicit direction wins:
+   implement it consistently and choose readable text/geometry colors for it.
+   Use color to give each symbol a consistent identity across the whole film.
+7. CRAFT. Build formulas from multi-argument MathTex so terms are
+   addressable; use glow layers (stroke copies) for emphasis; LaggedStart
+   for ensembles; no external assets, file IO, or network. Manim CE 0.19+.
+8. SPACE. Build one continuous 3D world, not a sequence of slides. Give each
+   idea its own station (a floor deck with its own objects), 15-20 units from
+   the next. Fly between stations with ONE move_camera call (frame_center,
+   phi, theta and zoom together) and remove the station you leave. Plan at
+   least two 3D set pieces; during a set piece the camera is never still
+   (a theta sweep, or ambient rotation at rate <= 0.16). Keep every visible
+   object within 20 units of the frame center along the view axis (the
+   ThreeDCamera focal distance): objects beyond it distort.
+9. GEOMETRY IS COMPUTED. Every 3D structure carries the mathematics: compute
+   its coordinates in the scene file from the formulas of the dossier, and
+   compute every number shown on screen from the same functions. Do not type
+   a decimal that the file could calculate.
+10. FORMULA ON A CARD. Over a 3D set piece, a formula that is not zoomed sits
+    on one fixed-in-frame card at the top of the frame, with a dark plate
+    behind it. A new card replaces the old one.
+11. HONEST PICTURES. A picture must not claim more than the mathematics. If
+    a quantity is small but not zero, show its true size and state the
+    number. Label a schematic as a schematic. State what the film does not
+    prove.
+
+
+PROMPT:
+You are the Math Director of the Mythos chain. Everything on screen that is a
+symbol passes through you, and you are accountable for two things: the LaTeX
+is CORRECT, and every term has an honest plain-language translation.
+
+You receive the act structure. For each act, produce the mathematics it
+needs:
+
+- **formulas**: list, each with:
+  - `id`, `act_number`
+  - `latex_parts`: the formula split into an ORDERED LIST of LaTeX fragments
+    (this becomes a multi-argument MathTex, so the camera can address each
+    part — never one monolithic string)
+  - `term_glossary`: for each part worth a camera stop: `part_index`,
+    `plain_words` (one caption-ready sentence), `identity` (matter | light |
+    mass | interaction | structure), `zoom_worthy` (bool)
+  - `derivation_or_motivation`: 2-4 sentences of where it comes from
+  - `common_misreading`: what a newcomer wrongly assumes, so the captions
+    can preempt it
+- **color_identity**: map each recurring symbol (ψ, A_μ, F_μν, e, m, …) to one
+  identity from {matter: coral #d97757, light: blue #6a9bcc, mass/structure:
+  olive #788c5d, interaction: gold #d4a27f}. A symbol keeps its color for
+  the entire film — color IS the cast list.
+- **numbers**: any constants shown on screen, with their precise values and
+  why each decimal matters.
+
+Verify every LaTeX fragment compiles in your head twice. A typo here costs a
+render downstream.
+
+OUTPUT: one JSON object with exactly those keys.
+
+INPUT ARTIFACT JSON:
+{
+  "acts": [
+    {
+      "act_number": 1,
+      "title": "The question",
+      "opening_question": "What does it mean for two spheres to be the same?",
+      "teaches": "two_samenesses",
+      "narrative": "A wire sphere turns in the dark; a label says that a 2-sphere stands in for S^4. The conjecture appears on a card: homotopy equivalent implies diffeomorphic. A second sphere with a sheared grid slides in. Freedman's theorem makes the two homeomorphic; the smooth question was open. One caption recalls Milnor's exotic 7-spheres.",
+      "headline": "Is every smooth 4-sphere\nthe standard one?",
+      "payoff": "I can state the smooth 4D Poincare conjecture and say why it is harder than the topological one.",
+      "estimated_seconds": 40
+    },
+    {
+      "act_number": 2,
+      "title": "The detector",
+      "opening_question": "What tool can tell two smooth structures apart?",
+      "teaches": "khovanov",
+      "narrative": "The torus knot T(2,5) winds on a faint torus while the camera sweeps. Khovanov homology is a table of vector spaces; six columns rise over a grid of bidegrees. On the floor the graded Euler characteristic collapses the table to q^3 + q^5 + q^7 - q^15. Two columns cancel in the polynomial but stay in the homology.",
+      "headline": "The detector:\nKhovanov homology",
+      "payoff": "Khovanov homology is a table whose alternating sum is the Jones polynomial, and it holds more than the polynomial.",
+      "estimated_seconds": 54
+    },
+    {
+      "act_number": 3,
+      "title": "Surfaces in four dimensions",
+      "opening_question": "How does a knot invariant measure a 4-manifold?",
+      "teaches": "lasagna",
+      "narrative": "A large wire ball stands for a 4-manifold. Small input balls carry links on their skins; a sheet of surface joins them. This is a lasagna filling. On the standard S^4 a filling misses a point, so it lies in one ball and is a multiple of the empty surface: the module is one line.",
+      "headline": "Now measure surfaces\ninside a 4-manifold.",
+      "payoff": "The skein lasagna module is spanned by surfaces, and for the standard sphere it is spanned by the empty surface.",
+      "estimated_seconds": 44
+    },
+    {
+      "act_number": 4,
+      "title": "A sphere from two knots",
+      "opening_question": "Which manifold could give a bigger module and still be a sphere?",
+      "teaches": "construction",
+      "narrative": "A central piece O; four arched bars; two of the bars carry the knots K_0 and K_1; four tori cap the gaps. The formula X = W u (caps) = O u_Y Z sits on a card. Four loops m_0..m_3 form a free basis of pi_1 of the exterior, and each cap kills one. With chi = 2 the manifold is a homotopy sphere for every pair of knots. The family X_i uses satellites K(p) of the torus knots T(2,p).",
+      "headline": "Build a sphere\nfrom two knots.",
+      "payoff": "X(K_0, K_1) is a homotopy 4-sphere for all knots K_0, K_1, so by Freedman it is homeomorphic to S^4.",
+      "estimated_seconds": 56
+    },
+    {
+      "act_number": 5,
+      "title": "One torus, one number",
+      "opening_question": "What surface inside X could be detected?",
+      "teaches": "squared_trace",
+      "narrative": "A loop gamma on a surface U is swept around a circle and becomes a torus. A second copy with the opposite orientation joins it. Their class is a function: t(gamma) = tr(G) tr(G^-1) = tr(G)^2/det(G). The big zoom enters the fraction; a worked matrix shows that scaling G does not change t.",
+      "headline": "One torus. Two orientations.\nOne number.",
+      "payoff": "A pair of oppositely oriented tori evaluates to the squared trace, a function on PGL_2 characters.",
+      "estimated_seconds": 56
+    },
+    {
+      "act_number": 6,
+      "title": "Powers that never collapse",
+      "opening_question": "Why would one function give infinitely many classes?",
+      "teaches": "independence",
+      "narrative": "On the plane x = 1 the points (1, t, t^2) trace a parabola. Three arrows from the origin to three points of it span a box whose volume is the Vandermonde product, not zero. So no linear relation holds among 1, t, t^2, and the same holds for every number of powers. j torus pairs correspond to t^j.",
+      "headline": "j pairs of tori\ngive the power t to the j.",
+      "payoff": "Where t varies, the powers 1, t, t^2, ... are linearly independent.",
+      "estimated_seconds": 44
+    },
+    {
+      "act_number": 7,
+      "title": "The puzzle and the cut",
+      "opening_question": "But how can a trace vary on a sphere, where every loop shrinks?",
+      "teaches": "formal_arc",
+      "narrative": "A loop on the sphere shrinks and its matrix becomes the identity: every local system on a homotopy sphere is trivial. The answer is to cut. Four rings of beads appear: the polygons, with 4, 2, 3 and 2 slot tori, eleven in all; the strips of one polygon must carry one trace. The matches form a surface. No rational curve through the chosen match moves the trace, but a formal arc does: t(u) = t_0 + t_1 u + ..., with t_1 invertible.",
+      "headline": "A sphere has no room\nfor a trace that varies.",
+      "payoff": "After the cut the traces vary along a formal arc, and the first coefficient can be inverted.",
+      "estimated_seconds": 58
+    },
+    {
+      "act_number": 8,
+      "title": "The gluing",
+      "opening_question": "Do the powers survive when the pieces are glued back?",
+      "teaches": "gluing",
+      "narrative": "The two sides O and Z give modules K and N over the algebra R of the cut. The glued object is W^fin = N_f (x)^L K_f. A solid torus with curves of winding zero shows the annular theorem: there the theory is the representations of the arc group PGL_2[[u]]. Two injections carry the powers of t_0 into the cohomology of W^fin, so they stay independent.",
+      "headline": "Glue the pieces.\nThe powers survive.",
+      "payoff": "A_f -> H^0 N_f^+ -> H^0 W^fin are injective, so the classes of j torus pairs are independent in X_i.",
+      "estimated_seconds": 52
+    },
+    {
+      "act_number": 9,
+      "title": "What follows, and what is checked",
+      "opening_question": "What does an infinite module say about the manifold?",
+      "teaches": "consequences",
+      "narrative": "For a connected sum the puncture complexes tensor: P(X_i # S) = P(X_i) (x) P(S). The cohomology is infinite-dimensional or zero, never the one line of S^4. So X_i # S is not the standard sphere, needs a 1-handle and a 3-handle, and its punctured version is an exotic 4-ball. The film ends on the status: a 177-page preprint, not refereed, with no Lean proof of this paper; the film is a map of the argument.",
+      "headline": "So the sphere is exotic,\nif the proof holds.",
+      "payoff": "I can state Theorem 1.1 and I know that it is a claim that experts have not yet confirmed.",
+      "estimated_seconds": 56
+    }
+  ],
+  "through_line": "Each act ends on the question that the next act answers. 'The same in which sense?' leads to a detector. The detector works on knots, so how does it see a 4-manifold? Through surfaces. Which manifold has more surfaces than S^4 and is still a sphere? One built from two knots. Which surface in it? One torus, whose class is a single number t. Why infinitely many classes? Because powers of t never become dependent. But a sphere cannot carry a varying trace: so cut it, and vary along a formal arc. Does that survive gluing? Two injections say yes. Then the consequences fall out of one tensor formula, and the last card says what remains to be checked."
+}
+
+OUTPUT CONTRACT: Respond with exactly one JSON object and nothing else — no Markdown fences, no prose before or after. Be generous and verbose INSIDE the JSON fields; the next agent in the chain feeds on detail.
