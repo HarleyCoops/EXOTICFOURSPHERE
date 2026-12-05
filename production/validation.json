@@ -1,0 +1,38 @@
+{
+  "latex": {
+    "valid": true,
+    "errors": [],
+    "warnings": [],
+    "issues": []
+  },
+  "manim_code": {
+    "valid": true,
+    "scene_names": [
+      "ExoticFourSpheresJourney"
+    ],
+    "errors": [],
+    "warnings": [],
+    "suggestions": [
+      "L658: Prefer raw strings for MathTex content.",
+      "L734: Prefer raw strings for MathTex content.",
+      "L1010: Prefer raw strings for MathTex content.",
+      "L515: Prefer raw strings for MathTex content.",
+      "L516: Prefer raw strings for MathTex content.",
+      "L622: Prefer raw strings for MathTex content.",
+      "L704: Prefer raw strings for MathTex content.",
+      "L785: Prefer raw strings for MathTex content.",
+      "L786: Prefer raw strings for MathTex content.",
+      "L787: Prefer raw strings for MathTex content.",
+      "L967: Prefer raw strings for MathTex content.",
+      "L968: Prefer raw strings for MathTex content.",
+      "L969: Prefer raw strings for MathTex content."
+    ]
+  },
+  "complexity": {
+    "scene_classes": 1,
+    "tex_calls": 46,
+    "wait_calls": 14
+  },
+  "ran_at": "2026-12-05T03:27:46.483797+00:00",
+  "source_sha256": "57808dea879ca7e6feff96b28f247d59d49c777cab1610dde111d0ab4e8ffa1b"
+}

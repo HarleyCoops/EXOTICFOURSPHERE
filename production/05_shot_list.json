@@ -1,0 +1,1175 @@
+{
+  "shots": [
+    {
+      "beat": 1,
+      "act_number": 1,
+      "verb": "TILT_3D",
+      "target": "station 0: wire sphere",
+      "params": {
+        "phi": 68,
+        "theta": -112,
+        "zoom": 0.92
+      },
+      "seconds": 3.4
+    },
+    {
+      "beat": 2,
+      "act_number": 1,
+      "verb": "HEADLINE",
+      "target": "Exotic Four-Spheres / detected by Khovanov homology, a preprint of 4 December 2026",
+      "params": {},
+      "seconds": 3.9
+    },
+    {
+      "beat": 3,
+      "act_number": 1,
+      "verb": "ORBIT",
+      "target": "wire sphere",
+      "params": {
+        "rate": 0.1
+      },
+      "seconds": 3.1,
+      "caption_text": "A 2-sphere stands in for the 4-sphere in every picture of this film."
+    },
+    {
+      "beat": 4,
+      "act_number": 1,
+      "verb": "HEADLINE",
+      "target": "Is every smooth 4-sphere the standard one?",
+      "params": {},
+      "seconds": 3.3
+    },
+    {
+      "beat": 5,
+      "act_number": 1,
+      "verb": "SHOW",
+      "target": "card: conjecture",
+      "params": {},
+      "seconds": 3.7,
+      "caption_text": "The conjecture: a smooth 4-manifold shaped like a sphere is the standard sphere.",
+      "formula_id": "conjecture"
+    },
+    {
+      "beat": 6,
+      "act_number": 1,
+      "verb": "SHOW",
+      "target": "second sphere with sheared grid",
+      "params": {},
+      "seconds": 3.3,
+      "caption_text": "Take a second sphere. Same points, but a different smooth grid."
+    },
+    {
+      "beat": 7,
+      "act_number": 1,
+      "verb": "SHOW",
+      "target": "card: freedman",
+      "params": {},
+      "seconds": 3.5,
+      "caption_text": "Freedman, 1982: such a manifold is homeomorphic to the 4-sphere.",
+      "formula_id": "freedman"
+    },
+    {
+      "beat": 8,
+      "act_number": 1,
+      "verb": "SHOW",
+      "target": "card: open_question",
+      "params": {},
+      "seconds": 3.7,
+      "caption_text": "Homeomorphic is not diffeomorphic. Milnor found exotic 7-spheres in 1956.",
+      "formula_id": "open_question"
+    },
+    {
+      "beat": 9,
+      "act_number": 1,
+      "verb": "ORBIT",
+      "target": "both spheres",
+      "params": {},
+      "seconds": 3.9,
+      "caption_text": "In dimension four, nobody knew. This preprint claims an answer."
+    },
+    {
+      "beat": 10,
+      "act_number": 2,
+      "verb": "TILT_3D",
+      "target": "fly to station 1",
+      "params": {
+        "phi": 66,
+        "theta": -58,
+        "zoom": 0.95
+      },
+      "seconds": 3.8
+    },
+    {
+      "beat": 11,
+      "act_number": 2,
+      "verb": "HEADLINE",
+      "target": "The detector: Khovanov homology",
+      "params": {},
+      "seconds": 3.3
+    },
+    {
+      "beat": 12,
+      "act_number": 2,
+      "verb": "SHOW",
+      "target": "torus knot T(2,5) drawn on a faint torus",
+      "params": {},
+      "seconds": 5.5,
+      "caption_text": "The torus knot T(2,5) winds twice one way and five times the other."
+    },
+    {
+      "beat": 13,
+      "act_number": 2,
+      "verb": "SHOW",
+      "target": "card: kh_table",
+      "params": {},
+      "seconds": 3.8,
+      "caption_text": "Khovanov homology gives the knot a table of vector spaces.",
+      "formula_id": "kh_table"
+    },
+    {
+      "beat": 14,
+      "act_number": 2,
+      "verb": "TRANSFORM",
+      "target": "knot shrinks aside; six columns rise over the grid of bidegrees",
+      "params": {},
+      "seconds": 6.1,
+      "caption_text": "For T(2,5), six of the spaces are not zero. Each is one line."
+    },
+    {
+      "beat": 15,
+      "act_number": 2,
+      "verb": "ORBIT",
+      "target": "columns",
+      "params": {},
+      "seconds": 2.4
+    },
+    {
+      "beat": 16,
+      "act_number": 2,
+      "verb": "RETURN_2D",
+      "target": "floor formula euler",
+      "params": {},
+      "seconds": 4.1,
+      "caption_text": "Add the dimensions with alternating signs: the Jones polynomial.",
+      "formula_id": "euler"
+    },
+    {
+      "beat": 17,
+      "act_number": 2,
+      "verb": "ZOOM_IN",
+      "target": "euler part 1",
+      "params": {
+        "zoom": 2.3
+      },
+      "seconds": 3.6,
+      "caption_text": "The sign depends on h. Neighbouring columns can cancel.",
+      "formula_id": "euler",
+      "part_index": 1
+    },
+    {
+      "beat": 18,
+      "act_number": 2,
+      "verb": "PULL_BACK",
+      "target": "euler",
+      "params": {
+        "zoom": 1.0
+      },
+      "seconds": 1.2
+    },
+    {
+      "beat": 19,
+      "act_number": 2,
+      "verb": "SHOW",
+      "target": "floor formula jones_t25 under euler",
+      "params": {},
+      "seconds": 2.7,
+      "caption_text": "For T(2,5) the six lines give five terms, and two of them cancel.",
+      "formula_id": "jones_t25"
+    },
+    {
+      "beat": 20,
+      "act_number": 2,
+      "verb": "ZOOM_IN",
+      "target": "jones_t25 part 7",
+      "params": {
+        "zoom": 2.4
+      },
+      "seconds": 3.6,
+      "caption_text": "The polynomial forgets this pair. The homology keeps both.",
+      "formula_id": "jones_t25",
+      "part_index": 7
+    },
+    {
+      "beat": 21,
+      "act_number": 2,
+      "verb": "PULL_BACK",
+      "target": "jones_t25",
+      "params": {
+        "zoom": 1.0
+      },
+      "seconds": 1.2
+    },
+    {
+      "beat": 22,
+      "act_number": 2,
+      "verb": "TILT_3D",
+      "target": "back to the columns; the two cancelling columns turn ember",
+      "params": {
+        "phi": 62,
+        "theta": -84
+      },
+      "seconds": 3.1
+    },
+    {
+      "beat": 23,
+      "act_number": 2,
+      "verb": "ORBIT",
+      "target": "columns",
+      "params": {},
+      "seconds": 3.7,
+      "caption_text": "So the homology sees more than the polynomial. That is the detector."
+    },
+    {
+      "beat": 24,
+      "act_number": 3,
+      "verb": "TILT_3D",
+      "target": "fly to station 2",
+      "params": {
+        "phi": 68,
+        "theta": -112,
+        "zoom": 0.9
+      },
+      "seconds": 3.8
+    },
+    {
+      "beat": 25,
+      "act_number": 3,
+      "verb": "HEADLINE",
+      "target": "Now measure surfaces inside a 4-manifold.",
+      "params": {},
+      "seconds": 3.3
+    },
+    {
+      "beat": 26,
+      "act_number": 3,
+      "verb": "SHOW",
+      "target": "large wire ball",
+      "params": {},
+      "seconds": 4.7,
+      "caption_text": "This ball is a 4-manifold X. The picture is a schematic."
+    },
+    {
+      "beat": 27,
+      "act_number": 3,
+      "verb": "SHOW",
+      "target": "three input balls with links",
+      "params": {},
+      "seconds": 3.1,
+      "caption_text": "Cut out small balls. On the boundary of each ball lies a link."
+    },
+    {
+      "beat": 28,
+      "act_number": 3,
+      "verb": "ORBIT",
+      "target": "input balls",
+      "params": {},
+      "seconds": 3.1,
+      "caption_text": "Each ball carries a class in the Khovanov homology of its link."
+    },
+    {
+      "beat": 29,
+      "act_number": 3,
+      "verb": "SHOW",
+      "target": "sheet joining the links",
+      "params": {},
+      "seconds": 3.3,
+      "caption_text": "A surface joins the links. Together they are a lasagna filling."
+    },
+    {
+      "beat": 30,
+      "act_number": 3,
+      "verb": "SHOW",
+      "target": "card: lasagna",
+      "params": {},
+      "seconds": 4.4,
+      "caption_text": "The skein lasagna module: all fillings, up to replacing a ball by its class.",
+      "formula_id": "lasagna"
+    },
+    {
+      "beat": 31,
+      "act_number": 3,
+      "verb": "SHOW",
+      "target": "a marked point on the big sphere",
+      "params": {},
+      "seconds": 2.7,
+      "caption_text": "On the standard sphere, a filling always misses a point."
+    },
+    {
+      "beat": 32,
+      "act_number": 3,
+      "verb": "TRANSFORM",
+      "target": "filling contracts into one ball",
+      "params": {},
+      "seconds": 3.3,
+      "caption_text": "So it lies in one ball: a number times the empty surface."
+    },
+    {
+      "beat": 33,
+      "act_number": 3,
+      "verb": "SHOW",
+      "target": "card: standard",
+      "params": {},
+      "seconds": 4.4,
+      "caption_text": "The module of the standard sphere is one line. Could another sphere have more?",
+      "formula_id": "standard"
+    },
+    {
+      "beat": 34,
+      "act_number": 4,
+      "verb": "TILT_3D",
+      "target": "fly to station 3",
+      "params": {
+        "phi": 62,
+        "theta": -70,
+        "zoom": 0.82
+      },
+      "seconds": 3.8
+    },
+    {
+      "beat": 35,
+      "act_number": 4,
+      "verb": "HEADLINE",
+      "target": "Build a sphere from two knots.",
+      "params": {},
+      "seconds": 3.3
+    },
+    {
+      "beat": 36,
+      "act_number": 4,
+      "verb": "SHOW",
+      "target": "piece O",
+      "params": {},
+      "seconds": 4.3,
+      "caption_text": "Start with one piece, O. Its boundary is a 3-manifold Y."
+    },
+    {
+      "beat": 37,
+      "act_number": 4,
+      "verb": "SHOW",
+      "target": "four arched bars",
+      "params": {},
+      "seconds": 3.3,
+      "caption_text": "Attach four bars. The paper names them 03, 12, 45 and 67."
+    },
+    {
+      "beat": 38,
+      "act_number": 4,
+      "verb": "SHOW",
+      "target": "coils on two bars",
+      "params": {},
+      "seconds": 3.5,
+      "caption_text": "Two of the bars carry knots, K zero and K one."
+    },
+    {
+      "beat": 39,
+      "act_number": 4,
+      "verb": "SHOW",
+      "target": "four loops; card: free_group",
+      "params": {},
+      "seconds": 4.0,
+      "caption_text": "Call the result W. It has four free loops, one at each gap.",
+      "formula_id": "free_group"
+    },
+    {
+      "beat": 40,
+      "act_number": 4,
+      "verb": "SHOW",
+      "target": "four tori; card: construction",
+      "params": {},
+      "seconds": 4.2,
+      "caption_text": "Close the four gaps with caps. Each cap is a torus times a disk.",
+      "formula_id": "construction"
+    },
+    {
+      "beat": 41,
+      "act_number": 4,
+      "verb": "TRANSFORM",
+      "target": "loops shrink into the caps",
+      "params": {},
+      "seconds": 3.3,
+      "caption_text": "The loop at a gap bounds the disk of its cap. It dies."
+    },
+    {
+      "beat": 42,
+      "act_number": 4,
+      "verb": "SHOW",
+      "target": "card: homotopy_sphere",
+      "params": {},
+      "seconds": 4.4,
+      "caption_text": "No loops are left and the Euler characteristic is two: a homotopy sphere.",
+      "formula_id": "homotopy_sphere"
+    },
+    {
+      "beat": 43,
+      "act_number": 4,
+      "verb": "ORBIT",
+      "target": "the closed manifold",
+      "params": {},
+      "seconds": 3.5,
+      "caption_text": "This holds for every pair of knots. Proposition 2.3 of the paper."
+    },
+    {
+      "beat": 44,
+      "act_number": 4,
+      "verb": "RETURN_2D",
+      "target": "floor formula family",
+      "params": {},
+      "seconds": 3.9,
+      "caption_text": "The paper picks a sequence of pairs of knots.",
+      "formula_id": "family"
+    },
+    {
+      "beat": 45,
+      "act_number": 4,
+      "verb": "ZOOM_IN",
+      "target": "family part 3",
+      "params": {
+        "zoom": 2.3
+      },
+      "seconds": 3.6,
+      "caption_text": "K(p) is a satellite of the torus knot T(2,p), p a prime.",
+      "formula_id": "family",
+      "part_index": 3
+    },
+    {
+      "beat": 46,
+      "act_number": 4,
+      "verb": "PULL_BACK",
+      "target": "family",
+      "params": {
+        "zoom": 1.0
+      },
+      "seconds": 1.2
+    },
+    {
+      "beat": 47,
+      "act_number": 4,
+      "verb": "CAPTION",
+      "target": "family",
+      "params": {},
+      "seconds": 1.9,
+      "caption_text": "By Freedman, every X i is homeomorphic to the 4-sphere."
+    },
+    {
+      "beat": 48,
+      "act_number": 4,
+      "verb": "TILT_3D",
+      "target": "back to the model",
+      "params": {
+        "phi": 62,
+        "theta": -60
+      },
+      "seconds": 2.7
+    },
+    {
+      "beat": 49,
+      "act_number": 5,
+      "verb": "TILT_3D",
+      "target": "fly to station 4",
+      "params": {
+        "phi": 60,
+        "theta": -64,
+        "zoom": 0.95
+      },
+      "seconds": 3.8
+    },
+    {
+      "beat": 50,
+      "act_number": 5,
+      "verb": "HEADLINE",
+      "target": "One torus. Two orientations. One number.",
+      "params": {},
+      "seconds": 3.3
+    },
+    {
+      "beat": 51,
+      "act_number": 5,
+      "verb": "SHOW",
+      "target": "surface U and loop gamma",
+      "params": {},
+      "seconds": 4.5,
+      "caption_text": "Inside a cut of X lies a surface U. In it, a loop gamma."
+    },
+    {
+      "beat": 52,
+      "act_number": 5,
+      "verb": "TRANSFORM",
+      "target": "gamma is swept around a circle into a torus",
+      "params": {},
+      "seconds": 4.9,
+      "caption_text": "Sweep the loop around a circle. It draws a torus."
+    },
+    {
+      "beat": 53,
+      "act_number": 5,
+      "verb": "SHOW",
+      "target": "parallel copy with opposite arrows",
+      "params": {},
+      "seconds": 3.9,
+      "caption_text": "Take a parallel copy with the opposite orientation."
+    },
+    {
+      "beat": 54,
+      "act_number": 5,
+      "verb": "SHOW",
+      "target": "card: holonomy; a bead rides gamma",
+      "params": {},
+      "seconds": 4.4,
+      "caption_text": "A representation gives the loop a 2 by 2 matrix G, up to scale.",
+      "formula_id": "holonomy"
+    },
+    {
+      "beat": 55,
+      "act_number": 5,
+      "verb": "RETURN_2D",
+      "target": "floor formula squared_trace",
+      "params": {},
+      "seconds": 4.3,
+      "caption_text": "The pair of tori evaluates to one function of G: the squared trace.",
+      "formula_id": "squared_trace"
+    },
+    {
+      "beat": 56,
+      "act_number": 5,
+      "verb": "ZOOM_IN",
+      "target": "squared_trace parts 2-3",
+      "params": {
+        "zoom": 2.0
+      },
+      "seconds": 3.6,
+      "caption_text": "One torus reads the trace of G. Its mirror reads that of the inverse.",
+      "formula_id": "squared_trace",
+      "part_index": 2
+    },
+    {
+      "beat": 57,
+      "act_number": 5,
+      "verb": "PULL_BACK",
+      "target": "squared_trace",
+      "params": {
+        "zoom": 1.0
+      },
+      "seconds": 1.2
+    },
+    {
+      "beat": 58,
+      "act_number": 5,
+      "verb": "ZOOM_IN",
+      "target": "squared_trace part 5: THE BIG ZOOM",
+      "params": {
+        "zoom": 3.0
+      },
+      "seconds": 5.1,
+      "caption_text": "For a 2 by 2 matrix, the product is trace squared over determinant.",
+      "formula_id": "squared_trace",
+      "part_index": 5
+    },
+    {
+      "beat": 59,
+      "act_number": 5,
+      "verb": "BEAT",
+      "target": "inside the fraction",
+      "params": {},
+      "seconds": 2.9,
+      "caption_text": "Scale G by a number c. Top and bottom both gain c squared."
+    },
+    {
+      "beat": 60,
+      "act_number": 5,
+      "verb": "PULL_BACK",
+      "target": "squared_trace",
+      "params": {
+        "zoom": 1.0
+      },
+      "seconds": 1.6
+    },
+    {
+      "beat": 61,
+      "act_number": 5,
+      "verb": "SHOW",
+      "target": "floor: two worked examples",
+      "params": {},
+      "seconds": 4.1,
+      "caption_text": "An example: this matrix G, and three times G, give the same number, nine.",
+      "formula_id": "example"
+    },
+    {
+      "beat": 62,
+      "act_number": 5,
+      "verb": "CAPTION",
+      "target": "squared_trace",
+      "params": {},
+      "seconds": 2.3,
+      "caption_text": "So t is a function on PGL 2 characters. Its powers matter next."
+    },
+    {
+      "beat": 63,
+      "act_number": 5,
+      "verb": "TILT_3D",
+      "target": "back to the tori",
+      "params": {
+        "phi": 60,
+        "theta": -80
+      },
+      "seconds": 2.7
+    },
+    {
+      "beat": 64,
+      "act_number": 6,
+      "verb": "TILT_3D",
+      "target": "fly to station 5",
+      "params": {
+        "phi": 66,
+        "theta": -46,
+        "zoom": 0.95
+      },
+      "seconds": 3.8
+    },
+    {
+      "beat": 65,
+      "act_number": 6,
+      "verb": "HEADLINE",
+      "target": "j pairs of tori give the power t to the j.",
+      "params": {},
+      "seconds": 3.3
+    },
+    {
+      "beat": 66,
+      "act_number": 6,
+      "verb": "SHOW",
+      "target": "axes, plane x = 1, parabola; card: moment_curve",
+      "params": {},
+      "seconds": 5.3,
+      "caption_text": "Plot the first three powers of t as one point in space.",
+      "formula_id": "moment_curve"
+    },
+    {
+      "beat": 67,
+      "act_number": 6,
+      "verb": "SHOW",
+      "target": "three arrows and the box they span",
+      "params": {},
+      "seconds": 3.3,
+      "caption_text": "Choose three values of t. Three arrows span a box."
+    },
+    {
+      "beat": 68,
+      "act_number": 6,
+      "verb": "SHOW",
+      "target": "card: vandermonde",
+      "params": {},
+      "seconds": 3.8,
+      "caption_text": "Its volume is the product of the differences of the three values.",
+      "formula_id": "vandermonde"
+    },
+    {
+      "beat": 69,
+      "act_number": 6,
+      "verb": "TRANSFORM",
+      "target": "one value slides onto another and back",
+      "params": {},
+      "seconds": 6.1,
+      "caption_text": "The box goes flat only when two of the values are equal."
+    },
+    {
+      "beat": 70,
+      "act_number": 6,
+      "verb": "SHOW",
+      "target": "card: independence",
+      "params": {},
+      "seconds": 4.0,
+      "caption_text": "So where t varies, no linear relation holds among its powers.",
+      "formula_id": "independence"
+    },
+    {
+      "beat": 71,
+      "act_number": 6,
+      "verb": "SHOW",
+      "target": "column of 0, 1, 2, 3 torus pairs; card: classes",
+      "params": {},
+      "seconds": 4.4,
+      "caption_text": "No pair is the number one. One pair is t. Two pairs, t squared.",
+      "formula_id": "classes"
+    },
+    {
+      "beat": 72,
+      "act_number": 6,
+      "verb": "ORBIT",
+      "target": "column",
+      "params": {},
+      "seconds": 3.9,
+      "caption_text": "Theorem 1.1 claims: in X i all these classes are linearly independent."
+    },
+    {
+      "beat": 73,
+      "act_number": 7,
+      "verb": "TILT_3D",
+      "target": "fly to station 6",
+      "params": {
+        "phi": 66,
+        "theta": -108,
+        "zoom": 0.95
+      },
+      "seconds": 3.8
+    },
+    {
+      "beat": 74,
+      "act_number": 7,
+      "verb": "HEADLINE",
+      "target": "A sphere has no room for a trace that varies.",
+      "params": {},
+      "seconds": 3.3
+    },
+    {
+      "beat": 75,
+      "act_number": 7,
+      "verb": "TRANSFORM",
+      "target": "a loop on the sphere shrinks to a point; card: local_systems",
+      "params": {},
+      "seconds": 6.6,
+      "caption_text": "On a homotopy sphere every loop shrinks. Every matrix G becomes the identity.",
+      "formula_id": "local_systems"
+    },
+    {
+      "beat": 76,
+      "act_number": 7,
+      "verb": "ORBIT",
+      "target": "sphere",
+      "params": {},
+      "seconds": 3.5,
+      "caption_text": "Then t is constant. How can its powers be independent?"
+    },
+    {
+      "beat": 77,
+      "act_number": 7,
+      "verb": "TRANSFORM",
+      "target": "sphere opens into four rings",
+      "params": {},
+      "seconds": 3.5,
+      "caption_text": "The answer of the paper: cut the sphere open."
+    },
+    {
+      "beat": 78,
+      "act_number": 7,
+      "verb": "SHOW",
+      "target": "slot tori on the rings; card: slots",
+      "params": {},
+      "seconds": 4.2,
+      "caption_text": "On the cut, eleven tori lie on four circuits. The paper calls them polygons.",
+      "formula_id": "slots"
+    },
+    {
+      "beat": 79,
+      "act_number": 7,
+      "verb": "SHOW",
+      "target": "rings turn; labels x, y, X, Y",
+      "params": {},
+      "seconds": 3.5,
+      "caption_text": "A torus can slide around its polygon. So one polygon carries one trace."
+    },
+    {
+      "beat": 80,
+      "act_number": 7,
+      "verb": "SHOW",
+      "target": "card: matching equations",
+      "params": {},
+      "seconds": 4.2,
+      "caption_text": "The four traces must solve the matching equations of the three bars.",
+      "formula_id": "matching"
+    },
+    {
+      "beat": 81,
+      "act_number": 7,
+      "verb": "TRANSFORM",
+      "target": "rings give way to a real slice of the matching surface",
+      "params": {},
+      "seconds": 3.7,
+      "caption_text": "With the knot data fixed, the solutions form a smooth surface."
+    },
+    {
+      "beat": 82,
+      "act_number": 7,
+      "verb": "ORBIT",
+      "target": "surface",
+      "params": {},
+      "seconds": 3.3,
+      "caption_text": "No rational curve through the chosen match moves the traces."
+    },
+    {
+      "beat": 83,
+      "act_number": 7,
+      "verb": "SHOW",
+      "target": "a gold arc on the surface",
+      "params": {},
+      "seconds": 3.7,
+      "caption_text": "A formal arc does: a path written as a power series in u."
+    },
+    {
+      "beat": 84,
+      "act_number": 7,
+      "verb": "RETURN_2D",
+      "target": "floor formula arc",
+      "params": {},
+      "seconds": 3.9,
+      "caption_text": "Along the arc, each polygon trace is a power series.",
+      "formula_id": "arc"
+    },
+    {
+      "beat": 85,
+      "act_number": 7,
+      "verb": "ZOOM_IN",
+      "target": "arc part 4",
+      "params": {
+        "zoom": 2.5
+      },
+      "seconds": 3.6,
+      "caption_text": "The first coefficient is not zero. So the paper can invert it.",
+      "formula_id": "arc",
+      "part_index": 4
+    },
+    {
+      "beat": 86,
+      "act_number": 7,
+      "verb": "PULL_BACK",
+      "target": "arc",
+      "params": {
+        "zoom": 1.0
+      },
+      "seconds": 1.2
+    },
+    {
+      "beat": 87,
+      "act_number": 7,
+      "verb": "TILT_3D",
+      "target": "back to the surface",
+      "params": {
+        "phi": 64,
+        "theta": -74
+      },
+      "seconds": 2.5
+    },
+    {
+      "beat": 88,
+      "act_number": 8,
+      "verb": "TILT_3D",
+      "target": "fly to station 7",
+      "params": {
+        "phi": 66,
+        "theta": -66,
+        "zoom": 0.92
+      },
+      "seconds": 3.8
+    },
+    {
+      "beat": 89,
+      "act_number": 8,
+      "verb": "HEADLINE",
+      "target": "Glue the pieces. The powers survive.",
+      "params": {},
+      "seconds": 3.3
+    },
+    {
+      "beat": 90,
+      "act_number": 8,
+      "verb": "SHOW",
+      "target": "O, the sheet Y, and Z",
+      "params": {},
+      "seconds": 4.5,
+      "caption_text": "One cut, two sides: the piece O, and Z with the bars and caps."
+    },
+    {
+      "beat": 91,
+      "act_number": 8,
+      "verb": "TRANSFORM",
+      "target": "the two sides slide to the sheet",
+      "params": {},
+      "seconds": 3.5,
+      "caption_text": "Each side becomes a module over the algebra R of the cut Y."
+    },
+    {
+      "beat": 92,
+      "act_number": 8,
+      "verb": "RETURN_2D",
+      "target": "floor formula wfin",
+      "params": {},
+      "seconds": 3.9,
+      "caption_text": "Gluing is a tensor product of the two modules.",
+      "formula_id": "wfin"
+    },
+    {
+      "beat": 93,
+      "act_number": 8,
+      "verb": "TERM_TOUR",
+      "target": "wfin parts 2, 4, 3",
+      "params": {
+        "zoom": 2.2
+      },
+      "seconds": 10.0,
+      "caption_text": "N comes from the side Z: bars, collars and caps. / K comes from the side O. / The derived tensor over R sews them along Y.",
+      "formula_id": "wfin",
+      "part_index": 2
+    },
+    {
+      "beat": 94,
+      "act_number": 8,
+      "verb": "PULL_BACK",
+      "target": "wfin",
+      "params": {
+        "zoom": 1.0
+      },
+      "seconds": 1.2
+    },
+    {
+      "beat": 95,
+      "act_number": 8,
+      "verb": "TILT_3D",
+      "target": "solid torus with three small loops; card: annular",
+      "params": {
+        "phi": 62,
+        "theta": -70
+      },
+      "seconds": 6.3,
+      "caption_text": "Near each torus the cut is a solid torus. Theorem 7.1 describes it.",
+      "formula_id": "annular"
+    },
+    {
+      "beat": 96,
+      "act_number": 8,
+      "verb": "SHOW",
+      "target": "card: arc_group",
+      "params": {},
+      "seconds": 4.2,
+      "caption_text": "There the theory is the representations of a group of matrix power series.",
+      "formula_id": "arc_group"
+    },
+    {
+      "beat": 97,
+      "act_number": 8,
+      "verb": "SHOW",
+      "target": "four beads and two gates; card: chain",
+      "params": {},
+      "seconds": 4.0,
+      "caption_text": "The powers of t zero start in a ring of functions on arcs.",
+      "formula_id": "chain"
+    },
+    {
+      "beat": 98,
+      "act_number": 8,
+      "verb": "TRANSFORM",
+      "target": "beads pass the first gate",
+      "params": {},
+      "seconds": 3.5,
+      "caption_text": "The first map puts them in the module N. It is injective."
+    },
+    {
+      "beat": 99,
+      "act_number": 8,
+      "verb": "TRANSFORM",
+      "target": "beads pass the second gate",
+      "params": {},
+      "seconds": 3.5,
+      "caption_text": "Sewing with the empty filling of O is injective too. No two powers merge."
+    },
+    {
+      "beat": 100,
+      "act_number": 8,
+      "verb": "ORBIT",
+      "target": "beads",
+      "params": {},
+      "seconds": 3.9,
+      "caption_text": "On the right they are the classes of the torus pairs in X i."
+    },
+    {
+      "beat": 101,
+      "act_number": 9,
+      "verb": "TILT_3D",
+      "target": "fly to station 8",
+      "params": {
+        "phi": 66,
+        "theta": -110,
+        "zoom": 0.92
+      },
+      "seconds": 3.8
+    },
+    {
+      "beat": 102,
+      "act_number": 9,
+      "verb": "HEADLINE",
+      "target": "So the sphere is exotic, if the proof holds.",
+      "params": {},
+      "seconds": 3.3
+    },
+    {
+      "beat": 103,
+      "act_number": 9,
+      "verb": "SHOW",
+      "target": "two spheres and a neck",
+      "params": {},
+      "seconds": 4.3,
+      "caption_text": "Join X i to any homotopy sphere S: a connected sum."
+    },
+    {
+      "beat": 104,
+      "act_number": 9,
+      "verb": "SHOW",
+      "target": "card: tensor",
+      "params": {},
+      "seconds": 4.0,
+      "caption_text": "Puncture each sphere. The complexes of the punctures multiply.",
+      "formula_id": "tensor"
+    },
+    {
+      "beat": 105,
+      "act_number": 9,
+      "verb": "RETURN_2D",
+      "target": "floor formula dimensions",
+      "params": {},
+      "seconds": 3.9,
+      "caption_text": "Count dimensions. The torus classes make the first factor infinite.",
+      "formula_id": "dimensions"
+    },
+    {
+      "beat": 106,
+      "act_number": 9,
+      "verb": "ZOOM_IN",
+      "target": "dimensions part 2",
+      "params": {
+        "zoom": 2.0
+      },
+      "seconds": 3.5,
+      "caption_text": "Infinity times any dimension is infinity or zero.",
+      "formula_id": "dimensions",
+      "part_index": 2
+    },
+    {
+      "beat": 107,
+      "act_number": 9,
+      "verb": "PULL_BACK",
+      "target": "dimensions",
+      "params": {
+        "zoom": 1.0
+      },
+      "seconds": 0.9
+    },
+    {
+      "beat": 108,
+      "act_number": 9,
+      "verb": "SHOW",
+      "target": "floor formula standard_dim under dimensions",
+      "params": {},
+      "seconds": 2.7,
+      "caption_text": "The standard sphere gives exactly one. Not zero, not infinity.",
+      "formula_id": "standard_dim"
+    },
+    {
+      "beat": 109,
+      "act_number": 9,
+      "verb": "ZOOM_IN",
+      "target": "standard_dim part 2",
+      "params": {
+        "zoom": 2.4
+      },
+      "seconds": 3.6,
+      "caption_text": "So the connected sum is not the standard sphere.",
+      "formula_id": "standard_dim",
+      "part_index": 2
+    },
+    {
+      "beat": 110,
+      "act_number": 9,
+      "verb": "PULL_BACK",
+      "target": "standard_dim",
+      "params": {
+        "zoom": 1.0
+      },
+      "seconds": 1.2
+    },
+    {
+      "beat": 111,
+      "act_number": 9,
+      "verb": "TILT_3D",
+      "target": "back to the spheres; card: theorem",
+      "params": {
+        "phi": 66,
+        "theta": -78
+      },
+      "seconds": 6.6,
+      "caption_text": "So the sum is homeomorphic to the 4-sphere, and not diffeomorphic to it.",
+      "formula_id": "theorem"
+    },
+    {
+      "beat": 112,
+      "act_number": 9,
+      "verb": "TRANSFORM",
+      "target": "a ball with one arched 1-handle; card: handles",
+      "params": {},
+      "seconds": 4.4,
+      "caption_text": "A sphere built without 1-handles would also give one. So a 1-handle is needed.",
+      "formula_id": "handles"
+    },
+    {
+      "beat": 113,
+      "act_number": 9,
+      "verb": "ORBIT",
+      "target": "handle",
+      "params": {},
+      "seconds": 3.3,
+      "caption_text": "Turn the decomposition upside down: a 3-handle is needed too."
+    },
+    {
+      "beat": 114,
+      "act_number": 9,
+      "verb": "SHOW",
+      "target": "a small ball is marked for removal; card: ball",
+      "params": {},
+      "seconds": 4.2,
+      "caption_text": "Remove a small ball. What is left is an exotic 4-ball.",
+      "formula_id": "ball"
+    },
+    {
+      "beat": 115,
+      "act_number": 9,
+      "verb": "ORBIT",
+      "target": "ball",
+      "params": {},
+      "seconds": 3.9,
+      "caption_text": "It has no smooth embedding in the standard 4-sphere."
+    },
+    {
+      "beat": 116,
+      "act_number": 9,
+      "verb": "HEADLINE",
+      "target": "A map of the argument, not the proof. / 177 pages, a preprint, not refereed, no Lean proof of this paper",
+      "params": {},
+      "seconds": 4.7
+    },
+    {
+      "beat": 117,
+      "act_number": 9,
+      "verb": "ORBIT",
+      "target": "last station",
+      "params": {},
+      "seconds": 4.1,
+      "caption_text": "The proof also rests on a companion manuscript on gluing. Experts must read both."
+    },
+    {
+      "beat": 118,
+      "act_number": 9,
+      "verb": "SHOW",
+      "target": "end card: title, source, credit",
+      "params": {},
+      "seconds": 5.8
+    }
+  ],
+  "camera_score": "Nine stations, one flight. The camera never cuts: it flies 18 units from deck to deck with a single move and the station it leaves fades behind it. At each deck the rhythm is the same three-part phrase: a slow turn about the vertical while the 3D object is built (the camera is never still over a set piece), a straight dive to the floor formula read from directly above, and a climb back to the object. The turns alternate direction from station to station so the film does not drift. The pace is even through acts 1-4. Act 5 is the slow movement: the dive into the fraction tr(G)^2/det(G) is the only zoom at 3x, it takes 2.2 seconds to arrive and holds for almost five. Act 6 is the lightest: one arrow slides and the box breathes flat and full. Acts 7 and 8 are denser and the camera works harder: two full re-framings each. Act 9 slows again, ends on a held headline that says what is not checked, and closes on a still card."
+}

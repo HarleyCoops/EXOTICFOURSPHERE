@@ -1,0 +1,1754 @@
+{
+  "scene_name": "ExoticFourSpheresJourney",
+  "scene_class": "ThreeDScene",
+  "palette": {
+    "background": "#0c0c0b",
+    "text": "#faf9f5",
+    "secondary": "#b0aea5",
+    "coral": "#d97757",
+    "blue": "#6a9bcc",
+    "olive": "#788c5d",
+    "gold": "#d4a27f",
+    "ember": "#e8623c",
+    "color_identity": {
+      "X_i, the torus, the classes [j torus pairs]": "matter: coral #d97757",
+      "S^4, the mirror torus, the caps T_j^2 x D^2, N_f, Z": "light: blue #6a9bcc",
+      "O, Y-side structure, Kh, the grid of bidegrees, K_f": "mass/structure: olive #788c5d",
+      "G, t, t_0, t_1, gamma, the knots K_0, K_1, K(p), PGL_2[[u]], R_f": "interaction: gold #d4a27f",
+      "what cancels or fails: (-1)^h, -q^11+q^11, not-equal signs, the loops m_j that die": "ember #e8623c"
+    }
+  },
+  "objects": [
+    {
+      "id": "sky",
+      "kind": "ImageBackground",
+      "spec": "Procedural night sky generated in the file: ink base, two faint nebulae, vignette, stars."
+    },
+    {
+      "id": "deck_k",
+      "kind": "VGroup",
+      "spec": "For k = 0..8: a 14 x 8 floor plate with a unit grid at P[k] = (18k, 0, 0)."
+    },
+    {
+      "id": "caption",
+      "kind": "Text",
+      "spec": "Lora italic, font_size 30, on a dark plate at the bottom edge, fixed in frame; one at a time."
+    },
+    {
+      "id": "card",
+      "kind": "MathTex",
+      "spec": "The formula card: one MathTex on a dark plate at the top edge, fixed in frame; a new card replaces the old."
+    },
+    {
+      "id": "sphere_std",
+      "kind": "VGroup",
+      "spec": "Wire sphere, radius 2, blue: 6 latitudes and 10 meridians of the round sphere."
+    },
+    {
+      "id": "sphere_exo",
+      "kind": "VGroup",
+      "spec": "The same round sphere with a sheared grid (coral): every grid point lies on the round sphere."
+    },
+    {
+      "id": "knot_t25",
+      "kind": "VMobject",
+      "spec": "Torus knot T(2,5): the curve (u, v) = (2s, 5s) on the torus R = 2.2, r = 0.85, gold, with a halo."
+    },
+    {
+      "id": "kh_columns",
+      "kind": "VGroup",
+      "spec": "Six prisms of height 1.5 at the bidegrees of KH_T25 over a grid h = 0..5, j = 3..15, with labels (h, j)."
+    },
+    {
+      "id": "lasagna",
+      "kind": "VGroup",
+      "spec": "Wire ball radius 2.7; three input balls radius 0.5, each with a gold link; a coral Surface patch joining them."
+    },
+    {
+      "id": "construction",
+      "kind": "VGroup",
+      "spec": "Olive wire sphere O; four arched bars (two gold with ivory coils for K_0, K_1, two grey); four ember loops m_j; four blue wire tori for the caps."
+    },
+    {
+      "id": "torus_pair",
+      "kind": "VGroup",
+      "spec": "Olive square U with gold loop gamma; coral wire torus swept by a ValueTracker from 0 to 2 pi; blue parallel copy; opposite arrows."
+    },
+    {
+      "id": "vandermonde_box",
+      "kind": "VGroup",
+      "spec": "Axes; plane x = 1; parabola (1, t, t^2); three arrows to t = -1, 0.5, 1.5 and the 12 edges of their box, redrawn while t_2 moves."
+    },
+    {
+      "id": "pair_column",
+      "kind": "VGroup",
+      "spec": "Rows j = 0..3 with j small coral/blue torus pairs and labels 1, t, t^2, t^3."
+    },
+    {
+      "id": "polygons",
+      "kind": "VGroup",
+      "spec": "Four rings with 4, 2, 3, 2 small tori (POLYGON_SLOTS of table (2.3)); labels x, y, X, Y."
+    },
+    {
+      "id": "match_surface",
+      "kind": "Surface",
+      "spec": "Graph of Y(x, X) solving equations (3.6) for c = C = 1, h = H' = 1/2 over 0.9 <= x <= 1.9, |X| <= 0.7; a gold arc on it."
+    },
+    {
+      "id": "gluing",
+      "kind": "VGroup",
+      "spec": "Olive sphere O, blue sphere Z with a coil, gold sheet Y; then a grey wire solid torus with three small loops; then four gold beads and two grey gates."
+    },
+    {
+      "id": "consequences",
+      "kind": "VGroup",
+      "spec": "Coral and grey spheres joined by a neck; a grey ball with a coral arched handle; an ember ball marked for removal."
+    },
+    {
+      "id": "formula_conjecture",
+      "kind": "MathTex",
+      "spec": {
+        "latex_parts": [
+          "M \\simeq S^4",
+          "\\;\\Longrightarrow\\;",
+          "M \\cong_{\\mathrm{diff}} S^4",
+          "\\;?"
+        ],
+        "act": 1
+      }
+    },
+    {
+      "id": "formula_freedman",
+      "kind": "MathTex",
+      "spec": {
+        "latex_parts": [
+          "X \\simeq S^4",
+          "\\;\\Longrightarrow\\;",
+          "X \\approx_{\\mathrm{top}} S^4"
+        ],
+        "act": 1
+      }
+    },
+    {
+      "id": "formula_open_question",
+      "kind": "MathTex",
+      "spec": {
+        "latex_parts": [
+          "X \\approx_{\\mathrm{top}} S^4",
+          "\\quad\\text{but}\\quad",
+          "X \\cong_{\\mathrm{diff}} S^4",
+          "\\;?"
+        ],
+        "act": 1
+      }
+    },
+    {
+      "id": "formula_kh_table",
+      "kind": "MathTex",
+      "spec": {
+        "latex_parts": [
+          "\\mathrm{Kh}(K)",
+          "=",
+          "\\bigoplus_{h,\\,j}",
+          "\\mathrm{Kh}^{h,j}(K)"
+        ],
+        "act": 2
+      }
+    },
+    {
+      "id": "formula_euler",
+      "kind": "MathTex",
+      "spec": {
+        "latex_parts": [
+          "\\sum_{h,\\,j}",
+          "(-1)^{h}",
+          "q^{\\,j}",
+          "\\dim_{\\mathbb{Q}}\\mathrm{Kh}^{h,j}(K)",
+          "=",
+          "\\hat{J}_K(q)"
+        ],
+        "act": 2
+      }
+    },
+    {
+      "id": "formula_jones_t25",
+      "kind": "MathTex",
+      "spec": {
+        "latex_parts": [
+          "\\hat{J}_{T(2,5)}(q)",
+          "=",
+          "q^{3}",
+          "+",
+          "q^{5}",
+          "+",
+          "q^{7}",
+          "-\\,q^{11}+q^{11}",
+          "-\\,q^{15}"
+        ],
+        "act": 2
+      }
+    },
+    {
+      "id": "formula_lasagna",
+      "kind": "MathTex",
+      "spec": {
+        "latex_parts": [
+          "\\mathcal{S}(X)",
+          "=",
+          "\\operatorname{span}_{\\mathbb{Q}}\\{\\text{lasagna fillings of } X\\}",
+          "\\,/\\,\\sim"
+        ],
+        "act": 3
+      }
+    },
+    {
+      "id": "formula_standard",
+      "kind": "MathTex",
+      "spec": {
+        "latex_parts": [
+          "\\mathcal{S}(S^4)",
+          "=",
+          "\\mathbb{Q}\\cdot[\\varnothing]"
+        ],
+        "act": 3
+      }
+    },
+    {
+      "id": "formula_free_group",
+      "kind": "MathTex",
+      "spec": {
+        "latex_parts": [
+          "\\pi_1\\bigl(W(K_0,K_1)\\bigr)",
+          "\\cong",
+          "F_4",
+          "=",
+          "\\langle m_0,m_1,m_2,m_3\\rangle"
+        ],
+        "act": 4
+      }
+    },
+    {
+      "id": "formula_construction",
+      "kind": "MathTex",
+      "spec": {
+        "latex_parts": [
+          "X",
+          "=",
+          "W",
+          "\\cup_{\\partial W}",
+          "\\coprod_{j=0}^{3}\\bigl(T_j^2\\times D^2\\bigr)",
+          "=",
+          "O",
+          "\\cup_Y",
+          "Z"
+        ],
+        "act": 4
+      }
+    },
+    {
+      "id": "formula_homotopy_sphere",
+      "kind": "MathTex",
+      "spec": {
+        "latex_parts": [
+          "\\pi_1(X)=1",
+          ",\\quad",
+          "\\chi(X)=2",
+          "\\;\\Longrightarrow\\;",
+          "X(K_0,K_1)\\simeq S^4"
+        ],
+        "act": 4
+      }
+    },
+    {
+      "id": "formula_family",
+      "kind": "MathTex",
+      "spec": {
+        "latex_parts": [
+          "X_i",
+          "=",
+          "X\\bigl(",
+          "K(p_{i1})",
+          ",",
+          "K(p_{i2})",
+          "\\bigr)",
+          ",\\quad i\\ge 1"
+        ],
+        "act": 4
+      }
+    },
+    {
+      "id": "formula_holonomy",
+      "kind": "MathTex",
+      "spec": {
+        "latex_parts": [
+          "G",
+          "=",
+          "\\text{holonomy around }\\gamma",
+          "\\;\\in\\;\\mathrm{PGL}_2"
+        ],
+        "act": 5
+      }
+    },
+    {
+      "id": "formula_squared_trace",
+      "kind": "MathTex",
+      "spec": {
+        "latex_parts": [
+          "t(\\gamma)",
+          "=",
+          "\\operatorname{tr}(G)",
+          "\\operatorname{tr}(G^{-1})",
+          "=",
+          "\\frac{\\operatorname{tr}(G)^{2}}{\\det G}"
+        ],
+        "act": 5
+      }
+    },
+    {
+      "id": "formula_example",
+      "kind": "MathTex",
+      "spec": {
+        "latex_parts": [
+          "G=\\begin{pmatrix}2&1\\\\1&1\\end{pmatrix}",
+          ":\\quad",
+          "t=\\frac{3^{2}}{1}=9"
+        ],
+        "act": 5
+      }
+    },
+    {
+      "id": "formula_moment_curve",
+      "kind": "MathTex",
+      "spec": {
+        "latex_parts": [
+          "t\\;\\longmapsto\\;",
+          "\\bigl(1,\\;t,\\;t^{2}\\bigr)"
+        ],
+        "act": 6
+      }
+    },
+    {
+      "id": "formula_vandermonde",
+      "kind": "MathTex",
+      "spec": {
+        "latex_parts": [
+          "\\det\\begin{pmatrix}1&t_1&t_1^{2}\\\\1&t_2&t_2^{2}\\\\1&t_3&t_3^{2}\\end{pmatrix}",
+          "=",
+          "\\prod_{i<j}(t_j-t_i)",
+          "=3.75",
+          "\\neq 0"
+        ],
+        "act": 6
+      }
+    },
+    {
+      "id": "formula_independence",
+      "kind": "MathTex",
+      "spec": {
+        "latex_parts": [
+          "\\sum_{j=0}^{n} c_j\\,t^{\\,j}=0",
+          "\\;\\Longrightarrow\\;",
+          "c_0=\\cdots=c_n=0"
+        ],
+        "act": 6
+      }
+    },
+    {
+      "id": "formula_classes",
+      "kind": "MathTex",
+      "spec": {
+        "latex_parts": [
+          "\\bigl[\\,j\\ \\text{torus pairs}\\,\\bigr]",
+          "\\;\\longleftrightarrow\\;",
+          "t^{\\,j}",
+          ",\\qquad j=0,1,2,\\dots"
+        ],
+        "act": 6
+      }
+    },
+    {
+      "id": "formula_local_systems",
+      "kind": "MathTex",
+      "spec": {
+        "latex_parts": [
+          "\\pi_1(X)=1",
+          "\\;\\Longrightarrow\\;",
+          "\\rho:\\pi_1(X)\\to\\mathrm{PGL}_2",
+          "\\ \\text{is trivial}"
+        ],
+        "act": 7
+      }
+    },
+    {
+      "id": "formula_slots",
+      "kind": "MathTex",
+      "spec": {
+        "latex_parts": [
+          "4+2+3+2",
+          "=",
+          "11",
+          "\\ \\text{slot tori on four polygons}"
+        ],
+        "act": 7
+      }
+    },
+    {
+      "id": "formula_matching",
+      "kind": "MathTex",
+      "spec": {
+        "latex_parts": [
+          "x-2",
+          "=",
+          "h\\,\\bigl(x^{2}+y^{2}+c^{2}-cxy-4\\bigr)"
+        ],
+        "act": 7
+      }
+    },
+    {
+      "id": "formula_arc",
+      "kind": "MathTex",
+      "spec": {
+        "latex_parts": [
+          "t(u)",
+          "=",
+          "t_0",
+          "+",
+          "t_1",
+          "u",
+          "+\\cdots"
+        ],
+        "act": 7
+      }
+    },
+    {
+      "id": "formula_wfin",
+      "kind": "MathTex",
+      "spec": {
+        "latex_parts": [
+          "W^{\\mathrm{fin}}",
+          "=",
+          "N_{\\mathrm{f}}",
+          "\\otimes^{\\mathbf{L}}_{R_{\\mathrm{f}}}",
+          "K_{\\mathrm{f}}"
+        ],
+        "act": 8
+      }
+    },
+    {
+      "id": "formula_annular",
+      "kind": "MathTex",
+      "spec": {
+        "latex_parts": [
+          "\\bigl(\\text{annular heart, winding } 0\\bigr)",
+          "\\;\\simeq\\;",
+          "\\operatorname{Rep}^{\\mathrm{gr}}",
+          "\\bigl(\\mathrm{PGL}_2[[u]]\\bigr)"
+        ],
+        "act": 8
+      }
+    },
+    {
+      "id": "formula_arc_group",
+      "kind": "MathTex",
+      "spec": {
+        "latex_parts": [
+          "g(u)",
+          "=",
+          "g_0",
+          "+",
+          "g_1\\,u",
+          "+",
+          "g_2\\,u^{2}",
+          "+\\cdots",
+          "\\;\\in\\;\\mathrm{PGL}_2[[u]]"
+        ],
+        "act": 8
+      }
+    },
+    {
+      "id": "formula_chain",
+      "kind": "MathTex",
+      "spec": {
+        "latex_parts": [
+          "\\mathsf{A}_{\\mathrm{f}}",
+          "\\hookrightarrow",
+          "H^{0}_{\\delta}N_{\\mathrm{f}}^{+}",
+          "\\xrightarrow{\\;-\\otimes k_O\\;}",
+          "H^{0}_{\\delta}W^{\\mathrm{fin}}"
+        ],
+        "act": 8
+      }
+    },
+    {
+      "id": "formula_tensor",
+      "kind": "MathTex",
+      "spec": {
+        "latex_parts": [
+          "P(X_i\\,\\#\\,S)",
+          "\\simeq",
+          "P(X_i)",
+          "\\otimes_{\\mathbb{C}}",
+          "P(S)"
+        ],
+        "act": 9
+      }
+    },
+    {
+      "id": "formula_dimensions",
+      "kind": "MathTex",
+      "spec": {
+        "latex_parts": [
+          "\\dim H^{*}P(X_i)=\\infty",
+          "\\;\\Longrightarrow\\;",
+          "\\dim H^{*}P(X_i\\,\\#\\,S)\\in\\{0,\\infty\\}"
+        ],
+        "act": 9
+      }
+    },
+    {
+      "id": "formula_standard_dim",
+      "kind": "MathTex",
+      "spec": {
+        "latex_parts": [
+          "\\dim H^{*}P(S^4)",
+          "=",
+          "1"
+        ],
+        "act": 9
+      }
+    },
+    {
+      "id": "formula_theorem",
+      "kind": "MathTex",
+      "spec": {
+        "latex_parts": [
+          "X_i\\,\\#\\,S",
+          "\\approx_{\\mathrm{top}}",
+          "S^4",
+          ",\\qquad",
+          "X_i\\,\\#\\,S",
+          "\\not\\cong_{\\mathrm{diff}}",
+          "S^4"
+        ],
+        "act": 9
+      }
+    },
+    {
+      "id": "formula_handles",
+      "kind": "MathTex",
+      "spec": {
+        "latex_parts": [
+          "\\text{no 1-handles}",
+          "\\;\\Longrightarrow\\;",
+          "\\dim H^{*}P=1"
+        ],
+        "act": 9
+      }
+    },
+    {
+      "id": "formula_ball",
+      "kind": "MathTex",
+      "spec": {
+        "latex_parts": [
+          "(X_i\\,\\#\\,S)\\setminus\\operatorname{int}B^4",
+          "\\;\\not\\hookrightarrow\\;",
+          "S^4",
+          "\\quad\\text{smoothly}"
+        ],
+        "act": 9
+      }
+    }
+  ],
+  "timeline": [
+    {
+      "beat": 1,
+      "act": 1,
+      "verb": "TILT_3D",
+      "target": "station 0: wire sphere",
+      "seconds": 3.4,
+      "params": {
+        "phi": 68,
+        "theta": -112,
+        "zoom": 0.92
+      }
+    },
+    {
+      "beat": 2,
+      "act": 1,
+      "verb": "HEADLINE",
+      "target": "Exotic Four-Spheres / detected by Khovanov homology, a preprint of 4 December 2026",
+      "seconds": 3.9,
+      "params": {}
+    },
+    {
+      "beat": 3,
+      "act": 1,
+      "verb": "ORBIT",
+      "target": "wire sphere",
+      "seconds": 3.1,
+      "params": {
+        "rate": 0.1
+      },
+      "caption": "A 2-sphere stands in for the 4-sphere in every picture of this film."
+    },
+    {
+      "beat": 4,
+      "act": 1,
+      "verb": "HEADLINE",
+      "target": "Is every smooth 4-sphere the standard one?",
+      "seconds": 3.3,
+      "params": {}
+    },
+    {
+      "beat": 5,
+      "act": 1,
+      "verb": "SHOW",
+      "target": "card: conjecture",
+      "seconds": 3.7,
+      "params": {},
+      "caption": "The conjecture: a smooth 4-manifold shaped like a sphere is the standard sphere.",
+      "object": "formula_conjecture"
+    },
+    {
+      "beat": 6,
+      "act": 1,
+      "verb": "SHOW",
+      "target": "second sphere with sheared grid",
+      "seconds": 3.3,
+      "params": {},
+      "caption": "Take a second sphere. Same points, but a different smooth grid."
+    },
+    {
+      "beat": 7,
+      "act": 1,
+      "verb": "SHOW",
+      "target": "card: freedman",
+      "seconds": 3.5,
+      "params": {},
+      "caption": "Freedman, 1982: such a manifold is homeomorphic to the 4-sphere.",
+      "object": "formula_freedman"
+    },
+    {
+      "beat": 8,
+      "act": 1,
+      "verb": "SHOW",
+      "target": "card: open_question",
+      "seconds": 3.7,
+      "params": {},
+      "caption": "Homeomorphic is not diffeomorphic. Milnor found exotic 7-spheres in 1956.",
+      "object": "formula_open_question"
+    },
+    {
+      "beat": 9,
+      "act": 1,
+      "verb": "ORBIT",
+      "target": "both spheres",
+      "seconds": 3.9,
+      "params": {},
+      "caption": "In dimension four, nobody knew. This preprint claims an answer."
+    },
+    {
+      "beat": 10,
+      "act": 2,
+      "verb": "TILT_3D",
+      "target": "fly to station 1",
+      "seconds": 3.8,
+      "params": {
+        "phi": 66,
+        "theta": -58,
+        "zoom": 0.95
+      }
+    },
+    {
+      "beat": 11,
+      "act": 2,
+      "verb": "HEADLINE",
+      "target": "The detector: Khovanov homology",
+      "seconds": 3.3,
+      "params": {}
+    },
+    {
+      "beat": 12,
+      "act": 2,
+      "verb": "SHOW",
+      "target": "torus knot T(2,5) drawn on a faint torus",
+      "seconds": 5.5,
+      "params": {},
+      "caption": "The torus knot T(2,5) winds twice one way and five times the other."
+    },
+    {
+      "beat": 13,
+      "act": 2,
+      "verb": "SHOW",
+      "target": "card: kh_table",
+      "seconds": 3.8,
+      "params": {},
+      "caption": "Khovanov homology gives the knot a table of vector spaces.",
+      "object": "formula_kh_table"
+    },
+    {
+      "beat": 14,
+      "act": 2,
+      "verb": "TRANSFORM",
+      "target": "knot shrinks aside; six columns rise over the grid of bidegrees",
+      "seconds": 6.1,
+      "params": {},
+      "caption": "For T(2,5), six of the spaces are not zero. Each is one line."
+    },
+    {
+      "beat": 15,
+      "act": 2,
+      "verb": "ORBIT",
+      "target": "columns",
+      "seconds": 2.4,
+      "params": {}
+    },
+    {
+      "beat": 16,
+      "act": 2,
+      "verb": "RETURN_2D",
+      "target": "floor formula euler",
+      "seconds": 4.1,
+      "params": {},
+      "caption": "Add the dimensions with alternating signs: the Jones polynomial.",
+      "object": "formula_euler"
+    },
+    {
+      "beat": 17,
+      "act": 2,
+      "verb": "ZOOM_IN",
+      "target": "euler part 1",
+      "seconds": 3.6,
+      "params": {
+        "zoom": 2.3
+      },
+      "caption": "The sign depends on h. Neighbouring columns can cancel.",
+      "object": "formula_euler",
+      "part_index": 1
+    },
+    {
+      "beat": 18,
+      "act": 2,
+      "verb": "PULL_BACK",
+      "target": "euler",
+      "seconds": 1.2,
+      "params": {
+        "zoom": 1.0
+      }
+    },
+    {
+      "beat": 19,
+      "act": 2,
+      "verb": "SHOW",
+      "target": "floor formula jones_t25 under euler",
+      "seconds": 2.7,
+      "params": {},
+      "caption": "For T(2,5) the six lines give five terms, and two of them cancel.",
+      "object": "formula_jones_t25"
+    },
+    {
+      "beat": 20,
+      "act": 2,
+      "verb": "ZOOM_IN",
+      "target": "jones_t25 part 7",
+      "seconds": 3.6,
+      "params": {
+        "zoom": 2.4
+      },
+      "caption": "The polynomial forgets this pair. The homology keeps both.",
+      "object": "formula_jones_t25",
+      "part_index": 7
+    },
+    {
+      "beat": 21,
+      "act": 2,
+      "verb": "PULL_BACK",
+      "target": "jones_t25",
+      "seconds": 1.2,
+      "params": {
+        "zoom": 1.0
+      }
+    },
+    {
+      "beat": 22,
+      "act": 2,
+      "verb": "TILT_3D",
+      "target": "back to the columns; the two cancelling columns turn ember",
+      "seconds": 3.1,
+      "params": {
+        "phi": 62,
+        "theta": -84
+      }
+    },
+    {
+      "beat": 23,
+      "act": 2,
+      "verb": "ORBIT",
+      "target": "columns",
+      "seconds": 3.7,
+      "params": {},
+      "caption": "So the homology sees more than the polynomial. That is the detector."
+    },
+    {
+      "beat": 24,
+      "act": 3,
+      "verb": "TILT_3D",
+      "target": "fly to station 2",
+      "seconds": 3.8,
+      "params": {
+        "phi": 68,
+        "theta": -112,
+        "zoom": 0.9
+      }
+    },
+    {
+      "beat": 25,
+      "act": 3,
+      "verb": "HEADLINE",
+      "target": "Now measure surfaces inside a 4-manifold.",
+      "seconds": 3.3,
+      "params": {}
+    },
+    {
+      "beat": 26,
+      "act": 3,
+      "verb": "SHOW",
+      "target": "large wire ball",
+      "seconds": 4.7,
+      "params": {},
+      "caption": "This ball is a 4-manifold X. The picture is a schematic."
+    },
+    {
+      "beat": 27,
+      "act": 3,
+      "verb": "SHOW",
+      "target": "three input balls with links",
+      "seconds": 3.1,
+      "params": {},
+      "caption": "Cut out small balls. On the boundary of each ball lies a link."
+    },
+    {
+      "beat": 28,
+      "act": 3,
+      "verb": "ORBIT",
+      "target": "input balls",
+      "seconds": 3.1,
+      "params": {},
+      "caption": "Each ball carries a class in the Khovanov homology of its link."
+    },
+    {
+      "beat": 29,
+      "act": 3,
+      "verb": "SHOW",
+      "target": "sheet joining the links",
+      "seconds": 3.3,
+      "params": {},
+      "caption": "A surface joins the links. Together they are a lasagna filling."
+    },
+    {
+      "beat": 30,
+      "act": 3,
+      "verb": "SHOW",
+      "target": "card: lasagna",
+      "seconds": 4.4,
+      "params": {},
+      "caption": "The skein lasagna module: all fillings, up to replacing a ball by its class.",
+      "object": "formula_lasagna"
+    },
+    {
+      "beat": 31,
+      "act": 3,
+      "verb": "SHOW",
+      "target": "a marked point on the big sphere",
+      "seconds": 2.7,
+      "params": {},
+      "caption": "On the standard sphere, a filling always misses a point."
+    },
+    {
+      "beat": 32,
+      "act": 3,
+      "verb": "TRANSFORM",
+      "target": "filling contracts into one ball",
+      "seconds": 3.3,
+      "params": {},
+      "caption": "So it lies in one ball: a number times the empty surface."
+    },
+    {
+      "beat": 33,
+      "act": 3,
+      "verb": "SHOW",
+      "target": "card: standard",
+      "seconds": 4.4,
+      "params": {},
+      "caption": "The module of the standard sphere is one line. Could another sphere have more?",
+      "object": "formula_standard"
+    },
+    {
+      "beat": 34,
+      "act": 4,
+      "verb": "TILT_3D",
+      "target": "fly to station 3",
+      "seconds": 3.8,
+      "params": {
+        "phi": 62,
+        "theta": -70,
+        "zoom": 0.82
+      }
+    },
+    {
+      "beat": 35,
+      "act": 4,
+      "verb": "HEADLINE",
+      "target": "Build a sphere from two knots.",
+      "seconds": 3.3,
+      "params": {}
+    },
+    {
+      "beat": 36,
+      "act": 4,
+      "verb": "SHOW",
+      "target": "piece O",
+      "seconds": 4.3,
+      "params": {},
+      "caption": "Start with one piece, O. Its boundary is a 3-manifold Y."
+    },
+    {
+      "beat": 37,
+      "act": 4,
+      "verb": "SHOW",
+      "target": "four arched bars",
+      "seconds": 3.3,
+      "params": {},
+      "caption": "Attach four bars. The paper names them 03, 12, 45 and 67."
+    },
+    {
+      "beat": 38,
+      "act": 4,
+      "verb": "SHOW",
+      "target": "coils on two bars",
+      "seconds": 3.5,
+      "params": {},
+      "caption": "Two of the bars carry knots, K zero and K one."
+    },
+    {
+      "beat": 39,
+      "act": 4,
+      "verb": "SHOW",
+      "target": "four loops; card: free_group",
+      "seconds": 4.0,
+      "params": {},
+      "caption": "Call the result W. It has four free loops, one at each gap.",
+      "object": "formula_free_group"
+    },
+    {
+      "beat": 40,
+      "act": 4,
+      "verb": "SHOW",
+      "target": "four tori; card: construction",
+      "seconds": 4.2,
+      "params": {},
+      "caption": "Close the four gaps with caps. Each cap is a torus times a disk.",
+      "object": "formula_construction"
+    },
+    {
+      "beat": 41,
+      "act": 4,
+      "verb": "TRANSFORM",
+      "target": "loops shrink into the caps",
+      "seconds": 3.3,
+      "params": {},
+      "caption": "The loop at a gap bounds the disk of its cap. It dies."
+    },
+    {
+      "beat": 42,
+      "act": 4,
+      "verb": "SHOW",
+      "target": "card: homotopy_sphere",
+      "seconds": 4.4,
+      "params": {},
+      "caption": "No loops are left and the Euler characteristic is two: a homotopy sphere.",
+      "object": "formula_homotopy_sphere"
+    },
+    {
+      "beat": 43,
+      "act": 4,
+      "verb": "ORBIT",
+      "target": "the closed manifold",
+      "seconds": 3.5,
+      "params": {},
+      "caption": "This holds for every pair of knots. Proposition 2.3 of the paper."
+    },
+    {
+      "beat": 44,
+      "act": 4,
+      "verb": "RETURN_2D",
+      "target": "floor formula family",
+      "seconds": 3.9,
+      "params": {},
+      "caption": "The paper picks a sequence of pairs of knots.",
+      "object": "formula_family"
+    },
+    {
+      "beat": 45,
+      "act": 4,
+      "verb": "ZOOM_IN",
+      "target": "family part 3",
+      "seconds": 3.6,
+      "params": {
+        "zoom": 2.3
+      },
+      "caption": "K(p) is a satellite of the torus knot T(2,p), p a prime.",
+      "object": "formula_family",
+      "part_index": 3
+    },
+    {
+      "beat": 46,
+      "act": 4,
+      "verb": "PULL_BACK",
+      "target": "family",
+      "seconds": 1.2,
+      "params": {
+        "zoom": 1.0
+      }
+    },
+    {
+      "beat": 47,
+      "act": 4,
+      "verb": "CAPTION",
+      "target": "family",
+      "seconds": 1.9,
+      "params": {},
+      "caption": "By Freedman, every X i is homeomorphic to the 4-sphere."
+    },
+    {
+      "beat": 48,
+      "act": 4,
+      "verb": "TILT_3D",
+      "target": "back to the model",
+      "seconds": 2.7,
+      "params": {
+        "phi": 62,
+        "theta": -60
+      }
+    },
+    {
+      "beat": 49,
+      "act": 5,
+      "verb": "TILT_3D",
+      "target": "fly to station 4",
+      "seconds": 3.8,
+      "params": {
+        "phi": 60,
+        "theta": -64,
+        "zoom": 0.95
+      }
+    },
+    {
+      "beat": 50,
+      "act": 5,
+      "verb": "HEADLINE",
+      "target": "One torus. Two orientations. One number.",
+      "seconds": 3.3,
+      "params": {}
+    },
+    {
+      "beat": 51,
+      "act": 5,
+      "verb": "SHOW",
+      "target": "surface U and loop gamma",
+      "seconds": 4.5,
+      "params": {},
+      "caption": "Inside a cut of X lies a surface U. In it, a loop gamma."
+    },
+    {
+      "beat": 52,
+      "act": 5,
+      "verb": "TRANSFORM",
+      "target": "gamma is swept around a circle into a torus",
+      "seconds": 4.9,
+      "params": {},
+      "caption": "Sweep the loop around a circle. It draws a torus."
+    },
+    {
+      "beat": 53,
+      "act": 5,
+      "verb": "SHOW",
+      "target": "parallel copy with opposite arrows",
+      "seconds": 3.9,
+      "params": {},
+      "caption": "Take a parallel copy with the opposite orientation."
+    },
+    {
+      "beat": 54,
+      "act": 5,
+      "verb": "SHOW",
+      "target": "card: holonomy; a bead rides gamma",
+      "seconds": 4.4,
+      "params": {},
+      "caption": "A representation gives the loop a 2 by 2 matrix G, up to scale.",
+      "object": "formula_holonomy"
+    },
+    {
+      "beat": 55,
+      "act": 5,
+      "verb": "RETURN_2D",
+      "target": "floor formula squared_trace",
+      "seconds": 4.3,
+      "params": {},
+      "caption": "The pair of tori evaluates to one function of G: the squared trace.",
+      "object": "formula_squared_trace"
+    },
+    {
+      "beat": 56,
+      "act": 5,
+      "verb": "ZOOM_IN",
+      "target": "squared_trace parts 2-3",
+      "seconds": 3.6,
+      "params": {
+        "zoom": 2.0
+      },
+      "caption": "One torus reads the trace of G. Its mirror reads that of the inverse.",
+      "object": "formula_squared_trace",
+      "part_index": 2
+    },
+    {
+      "beat": 57,
+      "act": 5,
+      "verb": "PULL_BACK",
+      "target": "squared_trace",
+      "seconds": 1.2,
+      "params": {
+        "zoom": 1.0
+      }
+    },
+    {
+      "beat": 58,
+      "act": 5,
+      "verb": "ZOOM_IN",
+      "target": "squared_trace part 5: THE BIG ZOOM",
+      "seconds": 5.1,
+      "params": {
+        "zoom": 3.0
+      },
+      "caption": "For a 2 by 2 matrix, the product is trace squared over determinant.",
+      "object": "formula_squared_trace",
+      "part_index": 5
+    },
+    {
+      "beat": 59,
+      "act": 5,
+      "verb": "BEAT",
+      "target": "inside the fraction",
+      "seconds": 2.9,
+      "params": {},
+      "caption": "Scale G by a number c. Top and bottom both gain c squared."
+    },
+    {
+      "beat": 60,
+      "act": 5,
+      "verb": "PULL_BACK",
+      "target": "squared_trace",
+      "seconds": 1.6,
+      "params": {
+        "zoom": 1.0
+      }
+    },
+    {
+      "beat": 61,
+      "act": 5,
+      "verb": "SHOW",
+      "target": "floor: two worked examples",
+      "seconds": 4.1,
+      "params": {},
+      "caption": "An example: this matrix G, and three times G, give the same number, nine.",
+      "object": "formula_example"
+    },
+    {
+      "beat": 62,
+      "act": 5,
+      "verb": "CAPTION",
+      "target": "squared_trace",
+      "seconds": 2.3,
+      "params": {},
+      "caption": "So t is a function on PGL 2 characters. Its powers matter next."
+    },
+    {
+      "beat": 63,
+      "act": 5,
+      "verb": "TILT_3D",
+      "target": "back to the tori",
+      "seconds": 2.7,
+      "params": {
+        "phi": 60,
+        "theta": -80
+      }
+    },
+    {
+      "beat": 64,
+      "act": 6,
+      "verb": "TILT_3D",
+      "target": "fly to station 5",
+      "seconds": 3.8,
+      "params": {
+        "phi": 66,
+        "theta": -46,
+        "zoom": 0.95
+      }
+    },
+    {
+      "beat": 65,
+      "act": 6,
+      "verb": "HEADLINE",
+      "target": "j pairs of tori give the power t to the j.",
+      "seconds": 3.3,
+      "params": {}
+    },
+    {
+      "beat": 66,
+      "act": 6,
+      "verb": "SHOW",
+      "target": "axes, plane x = 1, parabola; card: moment_curve",
+      "seconds": 5.3,
+      "params": {},
+      "caption": "Plot the first three powers of t as one point in space.",
+      "object": "formula_moment_curve"
+    },
+    {
+      "beat": 67,
+      "act": 6,
+      "verb": "SHOW",
+      "target": "three arrows and the box they span",
+      "seconds": 3.3,
+      "params": {},
+      "caption": "Choose three values of t. Three arrows span a box."
+    },
+    {
+      "beat": 68,
+      "act": 6,
+      "verb": "SHOW",
+      "target": "card: vandermonde",
+      "seconds": 3.8,
+      "params": {},
+      "caption": "Its volume is the product of the differences of the three values.",
+      "object": "formula_vandermonde"
+    },
+    {
+      "beat": 69,
+      "act": 6,
+      "verb": "TRANSFORM",
+      "target": "one value slides onto another and back",
+      "seconds": 6.1,
+      "params": {},
+      "caption": "The box goes flat only when two of the values are equal."
+    },
+    {
+      "beat": 70,
+      "act": 6,
+      "verb": "SHOW",
+      "target": "card: independence",
+      "seconds": 4.0,
+      "params": {},
+      "caption": "So where t varies, no linear relation holds among its powers.",
+      "object": "formula_independence"
+    },
+    {
+      "beat": 71,
+      "act": 6,
+      "verb": "SHOW",
+      "target": "column of 0, 1, 2, 3 torus pairs; card: classes",
+      "seconds": 4.4,
+      "params": {},
+      "caption": "No pair is the number one. One pair is t. Two pairs, t squared.",
+      "object": "formula_classes"
+    },
+    {
+      "beat": 72,
+      "act": 6,
+      "verb": "ORBIT",
+      "target": "column",
+      "seconds": 3.9,
+      "params": {},
+      "caption": "Theorem 1.1 claims: in X i all these classes are linearly independent."
+    },
+    {
+      "beat": 73,
+      "act": 7,
+      "verb": "TILT_3D",
+      "target": "fly to station 6",
+      "seconds": 3.8,
+      "params": {
+        "phi": 66,
+        "theta": -108,
+        "zoom": 0.95
+      }
+    },
+    {
+      "beat": 74,
+      "act": 7,
+      "verb": "HEADLINE",
+      "target": "A sphere has no room for a trace that varies.",
+      "seconds": 3.3,
+      "params": {}
+    },
+    {
+      "beat": 75,
+      "act": 7,
+      "verb": "TRANSFORM",
+      "target": "a loop on the sphere shrinks to a point; card: local_systems",
+      "seconds": 6.6,
+      "params": {},
+      "caption": "On a homotopy sphere every loop shrinks. Every matrix G becomes the identity.",
+      "object": "formula_local_systems"
+    },
+    {
+      "beat": 76,
+      "act": 7,
+      "verb": "ORBIT",
+      "target": "sphere",
+      "seconds": 3.5,
+      "params": {},
+      "caption": "Then t is constant. How can its powers be independent?"
+    },
+    {
+      "beat": 77,
+      "act": 7,
+      "verb": "TRANSFORM",
+      "target": "sphere opens into four rings",
+      "seconds": 3.5,
+      "params": {},
+      "caption": "The answer of the paper: cut the sphere open."
+    },
+    {
+      "beat": 78,
+      "act": 7,
+      "verb": "SHOW",
+      "target": "slot tori on the rings; card: slots",
+      "seconds": 4.2,
+      "params": {},
+      "caption": "On the cut, eleven tori lie on four circuits. The paper calls them polygons.",
+      "object": "formula_slots"
+    },
+    {
+      "beat": 79,
+      "act": 7,
+      "verb": "SHOW",
+      "target": "rings turn; labels x, y, X, Y",
+      "seconds": 3.5,
+      "params": {},
+      "caption": "A torus can slide around its polygon. So one polygon carries one trace."
+    },
+    {
+      "beat": 80,
+      "act": 7,
+      "verb": "SHOW",
+      "target": "card: matching equations",
+      "seconds": 4.2,
+      "params": {},
+      "caption": "The four traces must solve the matching equations of the three bars.",
+      "object": "formula_matching"
+    },
+    {
+      "beat": 81,
+      "act": 7,
+      "verb": "TRANSFORM",
+      "target": "rings give way to a real slice of the matching surface",
+      "seconds": 3.7,
+      "params": {},
+      "caption": "With the knot data fixed, the solutions form a smooth surface."
+    },
+    {
+      "beat": 82,
+      "act": 7,
+      "verb": "ORBIT",
+      "target": "surface",
+      "seconds": 3.3,
+      "params": {},
+      "caption": "No rational curve through the chosen match moves the traces."
+    },
+    {
+      "beat": 83,
+      "act": 7,
+      "verb": "SHOW",
+      "target": "a gold arc on the surface",
+      "seconds": 3.7,
+      "params": {},
+      "caption": "A formal arc does: a path written as a power series in u."
+    },
+    {
+      "beat": 84,
+      "act": 7,
+      "verb": "RETURN_2D",
+      "target": "floor formula arc",
+      "seconds": 3.9,
+      "params": {},
+      "caption": "Along the arc, each polygon trace is a power series.",
+      "object": "formula_arc"
+    },
+    {
+      "beat": 85,
+      "act": 7,
+      "verb": "ZOOM_IN",
+      "target": "arc part 4",
+      "seconds": 3.6,
+      "params": {
+        "zoom": 2.5
+      },
+      "caption": "The first coefficient is not zero. So the paper can invert it.",
+      "object": "formula_arc",
+      "part_index": 4
+    },
+    {
+      "beat": 86,
+      "act": 7,
+      "verb": "PULL_BACK",
+      "target": "arc",
+      "seconds": 1.2,
+      "params": {
+        "zoom": 1.0
+      }
+    },
+    {
+      "beat": 87,
+      "act": 7,
+      "verb": "TILT_3D",
+      "target": "back to the surface",
+      "seconds": 2.5,
+      "params": {
+        "phi": 64,
+        "theta": -74
+      }
+    },
+    {
+      "beat": 88,
+      "act": 8,
+      "verb": "TILT_3D",
+      "target": "fly to station 7",
+      "seconds": 3.8,
+      "params": {
+        "phi": 66,
+        "theta": -66,
+        "zoom": 0.92
+      }
+    },
+    {
+      "beat": 89,
+      "act": 8,
+      "verb": "HEADLINE",
+      "target": "Glue the pieces. The powers survive.",
+      "seconds": 3.3,
+      "params": {}
+    },
+    {
+      "beat": 90,
+      "act": 8,
+      "verb": "SHOW",
+      "target": "O, the sheet Y, and Z",
+      "seconds": 4.5,
+      "params": {},
+      "caption": "One cut, two sides: the piece O, and Z with the bars and caps."
+    },
+    {
+      "beat": 91,
+      "act": 8,
+      "verb": "TRANSFORM",
+      "target": "the two sides slide to the sheet",
+      "seconds": 3.5,
+      "params": {},
+      "caption": "Each side becomes a module over the algebra R of the cut Y."
+    },
+    {
+      "beat": 92,
+      "act": 8,
+      "verb": "RETURN_2D",
+      "target": "floor formula wfin",
+      "seconds": 3.9,
+      "params": {},
+      "caption": "Gluing is a tensor product of the two modules.",
+      "object": "formula_wfin"
+    },
+    {
+      "beat": 93,
+      "act": 8,
+      "verb": "TERM_TOUR",
+      "target": "wfin parts 2, 4, 3",
+      "seconds": 10.0,
+      "params": {
+        "zoom": 2.2
+      },
+      "caption": "N comes from the side Z: bars, collars and caps. / K comes from the side O. / The derived tensor over R sews them along Y.",
+      "object": "formula_wfin",
+      "part_index": 2
+    },
+    {
+      "beat": 94,
+      "act": 8,
+      "verb": "PULL_BACK",
+      "target": "wfin",
+      "seconds": 1.2,
+      "params": {
+        "zoom": 1.0
+      }
+    },
+    {
+      "beat": 95,
+      "act": 8,
+      "verb": "TILT_3D",
+      "target": "solid torus with three small loops; card: annular",
+      "seconds": 6.3,
+      "params": {
+        "phi": 62,
+        "theta": -70
+      },
+      "caption": "Near each torus the cut is a solid torus. Theorem 7.1 describes it.",
+      "object": "formula_annular"
+    },
+    {
+      "beat": 96,
+      "act": 8,
+      "verb": "SHOW",
+      "target": "card: arc_group",
+      "seconds": 4.2,
+      "params": {},
+      "caption": "There the theory is the representations of a group of matrix power series.",
+      "object": "formula_arc_group"
+    },
+    {
+      "beat": 97,
+      "act": 8,
+      "verb": "SHOW",
+      "target": "four beads and two gates; card: chain",
+      "seconds": 4.0,
+      "params": {},
+      "caption": "The powers of t zero start in a ring of functions on arcs.",
+      "object": "formula_chain"
+    },
+    {
+      "beat": 98,
+      "act": 8,
+      "verb": "TRANSFORM",
+      "target": "beads pass the first gate",
+      "seconds": 3.5,
+      "params": {},
+      "caption": "The first map puts them in the module N. It is injective."
+    },
+    {
+      "beat": 99,
+      "act": 8,
+      "verb": "TRANSFORM",
+      "target": "beads pass the second gate",
+      "seconds": 3.5,
+      "params": {},
+      "caption": "Sewing with the empty filling of O is injective too. No two powers merge."
+    },
+    {
+      "beat": 100,
+      "act": 8,
+      "verb": "ORBIT",
+      "target": "beads",
+      "seconds": 3.9,
+      "params": {},
+      "caption": "On the right they are the classes of the torus pairs in X i."
+    },
+    {
+      "beat": 101,
+      "act": 9,
+      "verb": "TILT_3D",
+      "target": "fly to station 8",
+      "seconds": 3.8,
+      "params": {
+        "phi": 66,
+        "theta": -110,
+        "zoom": 0.92
+      }
+    },
+    {
+      "beat": 102,
+      "act": 9,
+      "verb": "HEADLINE",
+      "target": "So the sphere is exotic, if the proof holds.",
+      "seconds": 3.3,
+      "params": {}
+    },
+    {
+      "beat": 103,
+      "act": 9,
+      "verb": "SHOW",
+      "target": "two spheres and a neck",
+      "seconds": 4.3,
+      "params": {},
+      "caption": "Join X i to any homotopy sphere S: a connected sum."
+    },
+    {
+      "beat": 104,
+      "act": 9,
+      "verb": "SHOW",
+      "target": "card: tensor",
+      "seconds": 4.0,
+      "params": {},
+      "caption": "Puncture each sphere. The complexes of the punctures multiply.",
+      "object": "formula_tensor"
+    },
+    {
+      "beat": 105,
+      "act": 9,
+      "verb": "RETURN_2D",
+      "target": "floor formula dimensions",
+      "seconds": 3.9,
+      "params": {},
+      "caption": "Count dimensions. The torus classes make the first factor infinite.",
+      "object": "formula_dimensions"
+    },
+    {
+      "beat": 106,
+      "act": 9,
+      "verb": "ZOOM_IN",
+      "target": "dimensions part 2",
+      "seconds": 3.5,
+      "params": {
+        "zoom": 2.0
+      },
+      "caption": "Infinity times any dimension is infinity or zero.",
+      "object": "formula_dimensions",
+      "part_index": 2
+    },
+    {
+      "beat": 107,
+      "act": 9,
+      "verb": "PULL_BACK",
+      "target": "dimensions",
+      "seconds": 0.9,
+      "params": {
+        "zoom": 1.0
+      }
+    },
+    {
+      "beat": 108,
+      "act": 9,
+      "verb": "SHOW",
+      "target": "floor formula standard_dim under dimensions",
+      "seconds": 2.7,
+      "params": {},
+      "caption": "The standard sphere gives exactly one. Not zero, not infinity.",
+      "object": "formula_standard_dim"
+    },
+    {
+      "beat": 109,
+      "act": 9,
+      "verb": "ZOOM_IN",
+      "target": "standard_dim part 2",
+      "seconds": 3.6,
+      "params": {
+        "zoom": 2.4
+      },
+      "caption": "So the connected sum is not the standard sphere.",
+      "object": "formula_standard_dim",
+      "part_index": 2
+    },
+    {
+      "beat": 110,
+      "act": 9,
+      "verb": "PULL_BACK",
+      "target": "standard_dim",
+      "seconds": 1.2,
+      "params": {
+        "zoom": 1.0
+      }
+    },
+    {
+      "beat": 111,
+      "act": 9,
+      "verb": "TILT_3D",
+      "target": "back to the spheres; card: theorem",
+      "seconds": 6.6,
+      "params": {
+        "phi": 66,
+        "theta": -78
+      },
+      "caption": "So the sum is homeomorphic to the 4-sphere, and not diffeomorphic to it.",
+      "object": "formula_theorem"
+    },
+    {
+      "beat": 112,
+      "act": 9,
+      "verb": "TRANSFORM",
+      "target": "a ball with one arched 1-handle; card: handles",
+      "seconds": 4.4,
+      "params": {},
+      "caption": "A sphere built without 1-handles would also give one. So a 1-handle is needed.",
+      "object": "formula_handles"
+    },
+    {
+      "beat": 113,
+      "act": 9,
+      "verb": "ORBIT",
+      "target": "handle",
+      "seconds": 3.3,
+      "params": {},
+      "caption": "Turn the decomposition upside down: a 3-handle is needed too."
+    },
+    {
+      "beat": 114,
+      "act": 9,
+      "verb": "SHOW",
+      "target": "a small ball is marked for removal; card: ball",
+      "seconds": 4.2,
+      "params": {},
+      "caption": "Remove a small ball. What is left is an exotic 4-ball.",
+      "object": "formula_ball"
+    },
+    {
+      "beat": 115,
+      "act": 9,
+      "verb": "ORBIT",
+      "target": "ball",
+      "seconds": 3.9,
+      "params": {},
+      "caption": "It has no smooth embedding in the standard 4-sphere."
+    },
+    {
+      "beat": 116,
+      "act": 9,
+      "verb": "HEADLINE",
+      "target": "A map of the argument, not the proof. / 177 pages, a preprint, not refereed, no Lean proof of this paper",
+      "seconds": 4.7,
+      "params": {}
+    },
+    {
+      "beat": 117,
+      "act": 9,
+      "verb": "ORBIT",
+      "target": "last station",
+      "seconds": 4.1,
+      "params": {},
+      "caption": "The proof also rests on a companion manuscript on gluing. Experts must read both."
+    },
+    {
+      "beat": 118,
+      "act": 9,
+      "verb": "SHOW",
+      "target": "end card: title, source, credit",
+      "seconds": 5.8,
+      "params": {}
+    }
+  ],
+  "constraints": [
+    "Manim Community Edition 0.19 or later; one self-contained file; no external assets, file IO or network.",
+    "Camera moves only with move_camera and set_camera_orientation; never .animate on the camera.",
+    "Formulas that are zoomed lie on the floor at z = 0, 6.6 units in front of the deck centre, and are read from straight above.",
+    "Formulas over 3D set pieces sit on one fixed-in-frame card; captions and headlines are fixed in frame.",
+    "Nine stations 18 units apart along x; the station the camera leaves is removed during the flight.",
+    "Every on-screen number is computed in the file: the Jones polynomial of T(2,5) from the table of ranks, t = 9 from the matrix, 3.75 from the determinant, 11 from table (2.3).",
+    "The file asserts its own mathematics at import: the Euler characteristic, the scale invariance of the squared trace, the Vandermonde product, and that the plotted surface solves equations (3.6).",
+    "Honest pictures: the film says that a 2-sphere stands for the 4-sphere, that the lasagna picture is a schematic, that the matching surface is a real slice for sample parameters, and that the preprint is not refereed."
+  ],
+  "acceptance": [
+    "The camera reaches zoom 3.0 exactly once, on the fraction tr(G)^2/det(G) in act 5.",
+    "Every ZOOM_IN is followed by a PULL_BACK to zoom 1.0.",
+    "Every formula on screen has a caption of at most 14 words while it is on screen.",
+    "At most one headline, or one card and one caption, are visible at one time.",
+    "Each of the nine acts opens with a headline at font size 64 or more.",
+    "The film states that the result is the claim of an unrefereed preprint, in act 1 and in act 9.",
+    "The six columns stand at (0,3), (0,5), (2,7), (3,11), (4,11), (5,15), and the columns (3,11) and (4,11) change colour after the zoom.",
+    "The four rings carry 4, 2, 3 and 2 small tori."
+  ]
+}

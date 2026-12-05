@@ -1,0 +1,14 @@
+@"/mnt/user-data/uploads/26114566-Exotic_four-spheres_detected_by_Khovanov_homology.pdf" Lets create a new public repo called EXOTICFOURSPHERE
+
+
+Lets fully operate the math to manim studio pipeline to build a gorgeous explainer of the Khovanov homology
+
+We disprove the smooth four-dimensional Poincaré conjecture.[p2] We construct homotopy four-spheres in which oppositely oriented pairs of parallel copies of a torus, taken in arbitrary multiplicity, give linearly independent classes in the rational skein lasagna module.[p2] Every handle decomposition requires both one- and three-handles.[p2] Removing the interior of a coordinate ball gives an exotic compact four-ball that admits no smooth embedding in standard S⁴.[p2] The handle and embedding obstructions persist under connected sum with any homotopy four-sphere.[p2] We identify a tensor category in annular Khovanov theory with graded representations of the arc group of PGL₂ and use this description to show that powers of a squared trace on the pieces remain independent after gluing.[p7]
+
+use the full latex here for any visualiations or on screen formulas. 
+
+always use 3d space to explore these visual concepts. color, pacing, explanation are all your choices. 
+
+only clone and operate the pipline, orchestrate other elements of the visuals as you see fit. 
+
+lets then puplish the paper, lean, and movie to the root readme

@@ -1,0 +1,95 @@
+{
+  "acts": [
+    {
+      "act_number": 1,
+      "title": "The question",
+      "opening_question": "What does it mean for two spheres to be the same?",
+      "teaches": "two_samenesses",
+      "narrative": "A wire sphere turns in the dark; a label says that a 2-sphere stands in for S^4. The conjecture appears on a card: homotopy equivalent implies diffeomorphic. A second sphere with a sheared grid slides in. Freedman's theorem makes the two homeomorphic; the smooth question was open. One caption recalls Milnor's exotic 7-spheres.",
+      "headline": "Is every smooth 4-sphere\nthe standard one?",
+      "payoff": "I can state the smooth 4D Poincare conjecture and say why it is harder than the topological one.",
+      "estimated_seconds": 40
+    },
+    {
+      "act_number": 2,
+      "title": "The detector",
+      "opening_question": "What tool can tell two smooth structures apart?",
+      "teaches": "khovanov",
+      "narrative": "The torus knot T(2,5) winds on a faint torus while the camera sweeps. Khovanov homology is a table of vector spaces; six columns rise over a grid of bidegrees. On the floor the graded Euler characteristic collapses the table to q^3 + q^5 + q^7 - q^15. Two columns cancel in the polynomial but stay in the homology.",
+      "headline": "The detector:\nKhovanov homology",
+      "payoff": "Khovanov homology is a table whose alternating sum is the Jones polynomial, and it holds more than the polynomial.",
+      "estimated_seconds": 54
+    },
+    {
+      "act_number": 3,
+      "title": "Surfaces in four dimensions",
+      "opening_question": "How does a knot invariant measure a 4-manifold?",
+      "teaches": "lasagna",
+      "narrative": "A large wire ball stands for a 4-manifold. Small input balls carry links on their skins; a sheet of surface joins them. This is a lasagna filling. On the standard S^4 a filling misses a point, so it lies in one ball and is a multiple of the empty surface: the module is one line.",
+      "headline": "Now measure surfaces\ninside a 4-manifold.",
+      "payoff": "The skein lasagna module is spanned by surfaces, and for the standard sphere it is spanned by the empty surface.",
+      "estimated_seconds": 44
+    },
+    {
+      "act_number": 4,
+      "title": "A sphere from two knots",
+      "opening_question": "Which manifold could give a bigger module and still be a sphere?",
+      "teaches": "construction",
+      "narrative": "A central piece O; four arched bars; two of the bars carry the knots K_0 and K_1; four tori cap the gaps. The formula X = W u (caps) = O u_Y Z sits on a card. Four loops m_0..m_3 form a free basis of pi_1 of the exterior, and each cap kills one. With chi = 2 the manifold is a homotopy sphere for every pair of knots. The family X_i uses satellites K(p) of the torus knots T(2,p).",
+      "headline": "Build a sphere\nfrom two knots.",
+      "payoff": "X(K_0, K_1) is a homotopy 4-sphere for all knots K_0, K_1, so by Freedman it is homeomorphic to S^4.",
+      "estimated_seconds": 56
+    },
+    {
+      "act_number": 5,
+      "title": "One torus, one number",
+      "opening_question": "What surface inside X could be detected?",
+      "teaches": "squared_trace",
+      "narrative": "A loop gamma on a surface U is swept around a circle and becomes a torus. A second copy with the opposite orientation joins it. Their class is a function: t(gamma) = tr(G) tr(G^-1) = tr(G)^2/det(G). The big zoom enters the fraction; a worked matrix shows that scaling G does not change t.",
+      "headline": "One torus. Two orientations.\nOne number.",
+      "payoff": "A pair of oppositely oriented tori evaluates to the squared trace, a function on PGL_2 characters.",
+      "estimated_seconds": 56
+    },
+    {
+      "act_number": 6,
+      "title": "Powers that never collapse",
+      "opening_question": "Why would one function give infinitely many classes?",
+      "teaches": "independence",
+      "narrative": "On the plane x = 1 the points (1, t, t^2) trace a parabola. Three arrows from the origin to three points of it span a box whose volume is the Vandermonde product, not zero. So no linear relation holds among 1, t, t^2, and the same holds for every number of powers. j torus pairs correspond to t^j.",
+      "headline": "j pairs of tori\ngive the power t to the j.",
+      "payoff": "Where t varies, the powers 1, t, t^2, ... are linearly independent.",
+      "estimated_seconds": 44
+    },
+    {
+      "act_number": 7,
+      "title": "The puzzle and the cut",
+      "opening_question": "But how can a trace vary on a sphere, where every loop shrinks?",
+      "teaches": "formal_arc",
+      "narrative": "A loop on the sphere shrinks and its matrix becomes the identity: every local system on a homotopy sphere is trivial. The answer is to cut. Four rings of beads appear: the polygons, with 4, 2, 3 and 2 slot tori, eleven in all; the strips of one polygon must carry one trace. The matches form a surface. No rational curve through the chosen match moves the trace, but a formal arc does: t(u) = t_0 + t_1 u + ..., with t_1 invertible.",
+      "headline": "A sphere has no room\nfor a trace that varies.",
+      "payoff": "After the cut the traces vary along a formal arc, and the first coefficient can be inverted.",
+      "estimated_seconds": 58
+    },
+    {
+      "act_number": 8,
+      "title": "The gluing",
+      "opening_question": "Do the powers survive when the pieces are glued back?",
+      "teaches": "gluing",
+      "narrative": "The two sides O and Z give modules K and N over the algebra R of the cut. The glued object is W^fin = N_f (x)^L K_f. A solid torus with curves of winding zero shows the annular theorem: there the theory is the representations of the arc group PGL_2[[u]]. Two injections carry the powers of t_0 into the cohomology of W^fin, so they stay independent.",
+      "headline": "Glue the pieces.\nThe powers survive.",
+      "payoff": "A_f -> H^0 N_f^+ -> H^0 W^fin are injective, so the classes of j torus pairs are independent in X_i.",
+      "estimated_seconds": 52
+    },
+    {
+      "act_number": 9,
+      "title": "What follows, and what is checked",
+      "opening_question": "What does an infinite module say about the manifold?",
+      "teaches": "consequences",
+      "narrative": "For a connected sum the puncture complexes tensor: P(X_i # S) = P(X_i) (x) P(S). The cohomology is infinite-dimensional or zero, never the one line of S^4. So X_i # S is not the standard sphere, needs a 1-handle and a 3-handle, and its punctured version is an exotic 4-ball. The film ends on the status: a 177-page preprint, not refereed, with no Lean proof of this paper; the film is a map of the argument.",
+      "headline": "So the sphere is exotic,\nif the proof holds.",
+      "payoff": "I can state Theorem 1.1 and I know that it is a claim that experts have not yet confirmed.",
+      "estimated_seconds": 56
+    }
+  ],
+  "through_line": "Each act ends on the question that the next act answers. 'The same in which sense?' leads to a detector. The detector works on knots, so how does it see a 4-manifold? Through surfaces. Which manifold has more surfaces than S^4 and is still a sphere? One built from two knots. Which surface in it? One torus, whose class is a single number t. Why infinitely many classes? Because powers of t never become dependent. But a sphere cannot carry a varying trace: so cut it, and vary along a formal arc. Does that survive gluing? Two injections say yes. Then the consequences fall out of one tensor formula, and the last card says what remains to be checked."
+}

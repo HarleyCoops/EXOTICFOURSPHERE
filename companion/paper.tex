@@ -1,0 +1,549 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage{tikz}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,urlcolor=blue!50!black,citecolor=blue!50!black]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{claim}[theorem]{Claim of the preprint}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\Kh}{Kh}
+\DeclareMathOperator{\Rep}{Rep}
+\DeclareMathOperator{\interior}{int}
+\newcommand{\PGL}{\mathrm{PGL}}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\cS}{\mathcal{S}}
+\newcommand{\lean}[1]{\textnormal{[Lean: \texttt{#1}]}}
+
+\title{One torus, infinitely many classes:\\
+a companion to the film \emph{Exotic Four-Spheres}}
+\author{Written by Claude Fable 5.2 as operator of the Math-To-Manim Mythos chain}
+\date{4 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+The preprint \emph{Exotic four-spheres detected by Khovanov homology} (OpenAI, 4 December 2026)
+claims that the smooth four-dimensional Poincar\'e conjecture is false. This companion writes out,
+with proofs, the elementary mathematics that the film \emph{Exotic Four-Spheres} puts on screen:
+the squared trace $\tr(G)\tr(G^{-1})=\tr(G)^2/\det G$ and its invariance under scaling, the linear
+independence of the powers of a function, the graded Euler characteristic of the Khovanov
+homology of the torus knot $T(2,5)$, the homology count that makes a simply connected closed
+$4$-manifold with $\chi=2$ a homotopy sphere, the torus monodromy matrices of the construction,
+and the dimension count for connected sums. The deep statements of the preprint are quoted as
+claims and are \emph{not} proved here. The preprint is not refereed, and this companion does not
+verify it. Every result proved here is conditional on nothing; every statement about exotic
+spheres is conditional on the preprint.
+\end{abstract}
+
+\section{Introduction}
+
+\subsection*{The question}
+The smooth Poincar\'e conjecture in dimension four asserts that every closed smooth
+$4$-manifold homotopy equivalent to $S^4$ is diffeomorphic to $S^4$. By Freedman's theorem
+\cite{Freedman} such a manifold is homeomorphic to $S^4$, so the conjecture is a statement about
+smooth structures only. In dimension seven the corresponding statement is false by Milnor's
+examples \cite{Milnor}.
+
+\subsection*{The claim}
+The preprint \cite{OAI} constructs closed smooth $4$-manifolds $X_i=X(K(p_{i1}),K(p_{i2}))$,
+$i\ge 1$, from pairs of knots, and states the following.
+
+\begin{claim}[{\cite[Theorem 1.1]{OAI}}]\label{claim:main}
+Let $X_i$ be any member of the sequence.
+\begin{enumerate}
+\item There is a normally framed oriented torus in $X_i$ such that the surfaces consisting of $j$
+pairs of parallel copies, one of each orientation in every pair, give linearly independent
+classes for $j\ge 0$ in the ordinary rational $\mathfrak{gl}_2$ skein lasagna module of $X_i$.
+\item For every oriented smooth homotopy $4$-sphere $S$, the manifold $X_i\# S$ is homeomorphic
+to $S^4$ and is not diffeomorphic to it. Every handle decomposition of $X_i\# S$ contains both a
+$1$-handle and a $3$-handle.
+\item Deleting the interior of a coordinate ball from any sphere in (2) gives an exotic compact
+$4$-ball which admits no smooth embedding in the standard $S^4$.
+\end{enumerate}
+\end{claim}
+
+\subsection*{What this companion does}
+The film follows the argument of \cite[Section 1]{OAI} in nine acts. Each act puts a small piece
+of honest mathematics on screen. Sections \ref{sec:kh}--\ref{sec:sum} state and prove those
+pieces. Section \ref{sec:skeleton} records the logical skeleton that joins them to
+Claim~\ref{claim:main}, with every input from \cite{OAI} marked as a claim.
+Section~\ref{sec:scope} says what is not proved. A Lean~4 file, \texttt{Companion.lean}, checks
+the statements that carry a tag \lean{name}.
+
+\subsection*{Notation}
+All vector spaces are over a field $k$; in Sections \ref{sec:kh} and \ref{sec:sum} the field is
+$\Q$ or $\C$. For a square matrix $G$ we write $\tr G$ and $\det G$ for its trace and determinant.
+$\PGL_2(k)=\GL_2(k)/k^\times$. $\chi$ is the Euler characteristic and $b_i$ the $i$-th Betti
+number. $\simeq$ is homotopy equivalence.
+
+\section{The detector: Khovanov homology of \texorpdfstring{$T(2,5)$}{T(2,5)}}\label{sec:kh}
+
+Khovanov homology \cite{Khovanov} assigns to an oriented link $L$ bigraded groups
+$\Kh^{h,j}(L)$, with $h$ the homological and $j$ the quantum degree. Its graded Euler
+characteristic is the unnormalized Jones polynomial:
+\begin{equation}\label{eq:euler}
+\sum_{h,j}(-1)^h q^{j}\dim_{\Q}\bigl(\Kh^{h,j}(L)\otimes\Q\bigr)=\hat J_L(q),\qquad \hat J_{\mathrm{unknot}}(q)=q+q^{-1}.
+\end{equation}
+
+\begin{definition}\label{def:table}
+The \emph{table of $T(2,5)$} is the set of bidegrees
+\[
+\mathcal{T}=\{(0,3),\ (0,5),\ (2,7),\ (3,11),\ (4,11),\ (5,15)\}.
+\]
+It is the set of bidegrees in which the rational Khovanov homology of the positive torus knot
+$T(2,5)$ is nonzero, each of rank one, in the normalization of \eqref{eq:euler}. This is an input
+from the literature (the homology of $(2,n)$ torus links is computed in \cite{Khovanov});
+it is not proved here.
+\end{definition}
+
+\begin{proposition}\label{prop:jones}
+The alternating sum over the table is
+\[
+\sum_{(h,j)\in\mathcal{T}}(-1)^h q^{j}=q^3+q^5+q^7-q^{15},
+\]
+and the two entries with $j=11$ cancel. \lean{jones\_T25}, \lean{euler\_T25\_11}
+\end{proposition}
+
+\begin{proof}
+The six terms are $q^3$, $q^5$, $q^7$, $-q^{11}$, $q^{11}$, $-q^{15}$, with signs $(-1)^h$ for
+$h=0,0,2,3,4,5$. The fourth and fifth cancel.
+\end{proof}
+
+\begin{remark}
+The right side of Proposition~\ref{prop:jones} equals $(q+q^{-1})(q^4+q^8-q^{10}+q^{12}-q^{14})$,
+the unnormalized Jones polynomial of $T(2,5)$; expanding the product gives
+$q^5+q^9-q^{11}+q^{13}-q^{15}+q^3+q^7-q^9+q^{11}-q^{13}$. The point the film makes is that the
+polynomial has four terms and the homology has six generators: homology is the finer invariant.
+The knots of \cite{OAI} are satellites $K(p)$ with companion $T(2,p)$ for odd primes $p\ge5$
+\cite[Section 3.1]{OAI}, which is why the film uses $T(2,5)$ as its example.
+\end{remark}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.62]
+\draw[gray!50,very thin] (0,3) grid[xstep=1,ystep=2] (5,15);
+\foreach \h in {0,...,5} \node[below,font=\scriptsize] at (\h,2.6) {$\h$};
+\foreach \j in {3,5,7,9,11,13,15} \node[left,font=\scriptsize] at (-0.3,\j) {$\j$};
+\node[below] at (2.5,1.6) {$h$};
+\node[left] at (-1.1,9) {$j$};
+\foreach \h/\j in {0/3,0/5,2/7,5/15} \fill (\h,\j) circle (4.5pt);
+\foreach \h/\j in {3/11,4/11} \draw[very thick,red!70!black,fill=red!25] (\h,\j) circle (4.5pt);
+\node[right,font=\small,align=left] at (6,9) {Each dot is one copy of $\Q$.\\ The two ringed dots cancel in \eqref{eq:euler}.};
+\end{tikzpicture}
+\end{center}
+
+\section{The squared trace}\label{sec:trace}
+
+Let a three-dimensional cut of a $4$-manifold contain $S^1\times U$ with $U$ a connected oriented
+surface, and let $\gamma\subset U$ be an embedded loop. The torus $S^1\times\gamma$, taken twice
+with opposite orientations, is identified in \cite[Section 4]{OAI} with a regular function on
+the space of $\PGL_2$ characters of $\pi_1U$, displayed in \cite[Section 1.2]{OAI} as
+\begin{equation}\label{eq:t}
+t(\gamma)=\tr(G)\tr(G^{-1})=\frac{\tr(G)^2}{\det G},
+\end{equation}
+where $G$ is any matrix representing the projective holonomy around $\gamma$. We prove the two
+elementary facts that make \eqref{eq:t} a well-defined function.
+
+\begin{lemma}\label{lem:adj}
+For $G\in\GL_2(k)$, $\ \tr(G)\tr(G^{-1})=\tr(G)^2/\det G$. \lean{squared\_trace\_formula}
+\end{lemma}
+
+\begin{proof}
+Write $G=\begin{pmatrix}a&b\\c&d\end{pmatrix}$. Then
+$G^{-1}=(\det G)^{-1}\begin{pmatrix}d&-b\\-c&a\end{pmatrix}$, so
+$\tr(G^{-1})=(a+d)/\det G=\tr(G)/\det G$. Multiply by $\tr(G)$.
+\end{proof}
+
+\begin{lemma}\label{lem:scale}
+For $G\in\GL_2(k)$ and $c\in k^\times$,
+\[
+\frac{\tr(cG)^2}{\det(cG)}=\frac{\tr(G)^2}{\det G}.
+\]
+Hence $G\mapsto \tr(G)^2/\det G$ is a function on $\PGL_2(k)$, invariant under conjugation.
+\lean{sqTrace\_smul}
+\end{lemma}
+
+\begin{proof}
+$\tr(cG)=c\,\tr G$ and, for a $2\times2$ matrix, $\det(cG)=c^2\det G$. The factor $c^2$
+cancels. Trace and determinant are conjugation invariant.
+\end{proof}
+
+\begin{example}\label{ex:nine}
+For $G=\begin{pmatrix}2&1\\1&1\end{pmatrix}$: $\tr G=3$, $\det G=1$, so $t=9$. For $3G$:
+$\tr=9$, $\det=9$, so $t=81/9=9$. These are the numbers of the film.\\
+\lean{sqTrace\_example}, \lean{sqTrace\_example\_scaled}
+\end{example}
+
+\begin{remark}
+The two orientations of the torus correspond to a representation and its dual
+\cite[Section 1.2]{OAI}; this is the reason that the product $\tr(G)\tr(G^{-1})$, and not
+$\tr(G)$, appears. The ordinary trace is not defined on $\PGL_2$: it changes sign under
+$G\mapsto -G$.
+\end{remark}
+
+\section{Powers never become dependent}\label{sec:powers}
+
+\begin{proposition}[Vandermonde]\label{prop:vdm}
+Let $t_1,\dots,t_n\in k$ be distinct and let $c_0,\dots,c_{n-1}\in k$. If
+$\sum_{j=0}^{n-1}c_j t_i^{\,j}=0$ for $i=1,\dots,n$, then $c_0=\dots=c_{n-1}=0$.\\
+\lean{no\_relation\_at\_distinct\_values}
+\end{proposition}
+
+\begin{proof}
+The hypothesis says $Vc=0$ for the matrix $V=(t_i^{\,j})$. Its determinant is
+$\prod_{i<j}(t_j-t_i)$, which is not zero because the $t_i$ are distinct. So $V$ is invertible
+and $c=0$.
+\end{proof}
+
+\begin{corollary}\label{cor:functions}
+Let $T$ be a set and $t\colon T\to k$ a function with infinitely many values. Then the functions
+$1,t,t^2,\dots$ are linearly independent over $k$.
+\end{corollary}
+
+\begin{proof}
+A relation $\sum_{j<n}c_jt^{\,j}=0$ holds at every point of $T$, hence at $n$ points where $t$
+takes $n$ distinct values. Apply Proposition~\ref{prop:vdm}.
+\end{proof}
+
+\begin{example}\label{ex:box}
+For $(t_1,t_2,t_3)=(-1,\tfrac12,\tfrac32)$ the determinant is
+$(\tfrac12+1)(\tfrac32+1)(\tfrac32-\tfrac12)=\tfrac32\cdot\tfrac52\cdot1=\tfrac{15}{4}=3.75$.
+It is the volume of the box spanned by the vectors $(1,t_i,t_i^2)$ in the film.
+\lean{vandermonde\_film\_values}
+\end{example}
+
+In \cite{OAI} the function $t$ lives on an integral complex variety on which it varies, and
+\cite[Section 1.2]{OAI} states that the powers $1,t,t^2,\dots$ are then linearly independent;
+Corollary~\ref{cor:functions} is the elementary form of that statement. The following lemma is
+the form used after the cut, where $t$ is a power series along a formal arc.
+
+\begin{lemma}\label{lem:arc}
+Let $t(u)=t_0+t_1u+t_2u^2+\cdots\in k[[u]]$ with $t_1\ne0$. Then $1,t,t^2,\dots$ are linearly
+independent over $k$, and $t-t_0$ is $u$ times a unit of $k[[u]]$.
+\end{lemma}
+
+\begin{proof}
+Put $s=t-t_0=u\,(t_1+t_2u+\cdots)$. The second factor has nonzero constant term, so it is a unit,
+and $s^m$ has $u$-adic order exactly $m$. Let $p\in k[x]$ be a nonzero polynomial and write
+$p(t_0+x)=\sum_{m\ge m_0}a_mx^m$ with $a_{m_0}\ne0$. Then $p(t)=\sum_{m\ge m_0}a_ms^m$ has order
+exactly $m_0$, since the term $a_{m_0}s^{m_0}$ has order $m_0$ and all others have larger order.
+So $p(t)\ne0$.
+\end{proof}
+
+\section{The construction and the homology count}\label{sec:construction}
+
+\subsection*{What is quoted}
+\cite[Section 2]{OAI} builds a $4$-manifold $O$ with boundary $Y$, attaches four \emph{bars}
+(named $03$, $12$, $45$, $67$ after pairs of the eight Seifert fibered pieces of $Y$), and caps
+the four boundary components of the resulting exterior $W$:
+\begin{equation}\label{eq:X}
+X=W\cup_{\partial W}\coprod_{j=0}^{3}\bigl(T_j^2\times D^2\bigr)=O\cup_YZ .
+\end{equation}
+
+\begin{claim}[{\cite[Theorem 2.2, Proposition 2.3]{OAI}}]\label{claim:pi1}
+For arbitrary knots $K_0,K_1$ the group $\pi_1W(K_0,K_1)$ is free of rank four, the four polygon
+meridians $m_0,\dots,m_3$ can be based to form a free basis, and the closed manifold $X(K_0,K_1)$
+is simply connected with $\chi=2$.
+\end{claim}
+
+\subsection*{What is proved here}
+
+\begin{proposition}\label{prop:sphere}
+A closed, connected, simply connected topological $4$-manifold $X$ with $\chi(X)=2$ is a homotopy
+$4$-sphere.
+\end{proposition}
+
+\begin{proof}
+This is the last step of the proof of \cite[Proposition 2.3]{OAI}, written out. $X$ is
+orientable because it is simply connected. $H_1(X;\Z)=0$. By Poincar\'e duality and the universal
+coefficient theorem, $H_3(X)\cong H^1(X)\cong\operatorname{Hom}(H_1(X),\Z)=0$, and
+$H_2(X)\cong H^2(X)\cong\operatorname{Hom}(H_2(X),\Z)\oplus\operatorname{Ext}(H_1(X),\Z)
+=\operatorname{Hom}(H_2(X),\Z)$ is torsion-free, hence free of rank $b_2$. Then
+$\chi=1-0+b_2-0+1=2$ gives $b_2=0$ \lean{betti\_two\_zero}, so $H_2(X)=0$ and $X$ has the
+integral homology of $S^4$. Collapsing the complement of an open coordinate ball gives a map
+$X\to S^4$ of degree one; it induces an isomorphism on $H_4$, hence on all homology. Both spaces
+are simply connected and have the homotopy type of CW complexes, so the map is a homotopy
+equivalence by the Whitehead theorem.
+\end{proof}
+
+\begin{lemma}[Torus monodromy; {\cite[Section 2.2]{OAI}}]\label{lem:mono}
+Let $T(k)=\begin{pmatrix}k&1\\-1&0\end{pmatrix}$. Then
+\[
+(T(2)T(1))^2=(T(1)T(2))^2=T(1)^3=T(0)^2=-I .
+\]
+\lean{monodromy\_products}
+\end{lemma}
+
+\begin{proof}
+$T(0)^2=\begin{pmatrix}0&1\\-1&0\end{pmatrix}^2=-I$.
+$T(1)^2=\begin{pmatrix}0&1\\-1&-1\end{pmatrix}$ and $T(1)^3=T(1)^2T(1)=-I$.
+$T(2)T(1)=\begin{pmatrix}1&2\\-1&-1\end{pmatrix}$ has trace $0$ and determinant $1$, so by
+Cayley--Hamilton its square is $-I$; the same holds for the conjugate $T(1)T(2)$.
+\end{proof}
+
+In \cite{OAI} the four products are the monodromies of the four circuits of strips, the
+\emph{polygons}, with signs omitted; each circuit contains exactly one match of negative sign, so
+each return map is $+I$ and each boundary component of $W$ is a product $T_j^2\times S^1$. The
+film draws the polygons as four rings carrying $4$, $2$, $3$ and $2$ small tori.
+
+\begin{lemma}\label{lem:slots}
+The interfaces listed in \cite[table (2.3)]{OAI} for polygons $0,1,2,3$ are
+$\{03,06,57,05\}$, $\{13,23\}$, $\{14,17,46\}$, $\{24,25\}$. They are pairwise distinct and their
+number is $4+2+3+2=11$. \lean{slot\_count}, \lean{slots\_nodup}
+\end{lemma}
+
+\begin{proof}
+Inspection of the list.
+\end{proof}
+
+This agrees with the statement of \cite[Section 2]{OAI} that the eight pieces of $Y$ meet along
+eleven tori, and that the four lists exhaust them.
+
+\section{The matching equations and a real picture of them}\label{sec:match}
+
+Every local system on a simply connected manifold is trivial, so on the closed manifold $X$ the
+function \eqref{eq:t} is constant. The preprint works instead on the pieces of the second cut in
+\eqref{eq:X}. There the squared traces around each polygon must agree, and the four polygon
+traces $x,y,X,Y$ satisfy the equations \cite[(3.6), (3.7)]{OAI}
+\begin{align}
+x-2&=h\,(x^2+y^2+c^2-cxy-4), & y-2&=H'(X^2+Y^2+C^2-CXY-4),\label{eq:36}\\
+Z^2&=(X^2-4)(x^2-4)+4(Y-2),\label{eq:37}
+\end{align}
+where $(c,h)$ and $(C,H')$ are parameters of the two knots.
+
+\begin{claim}[{\cite[Proposition 3.2]{OAI}}]\label{claim:rigid}
+For generic parameters, with the two knot characters fixed, equations
+\eqref{eq:36}--\eqref{eq:37} cut out a smooth surface at a generic point and $x,y,X,Y$ each have
+nonzero differential there; and a family of external characters on a nonempty open subset of
+$\mathbb{P}^1$ through this point, with regular squared traces and matching polygon traces, is
+constant.
+\end{claim}
+
+The film shows a real slice of this surface for the sample parameters $c=C=1$,
+$h=H'=\tfrac12$. These values are an illustration; they are not the values used in \cite{OAI}.
+
+\begin{lemma}\label{lem:conic}
+Let $c=C=1$ and $h=H'=\tfrac12$.
+\begin{enumerate}
+\item The first equation of \eqref{eq:36} is equivalent to $x^2-xy+y^2-2x+1=0$. Its real
+solutions form an ellipse over $\tfrac23\le x\le 2$, with
+$y=\tfrac12\bigl(x\pm\sqrt{(2-x)(3x-2)}\bigr)$. \lean{conic\_sample}
+\item The second equation of \eqref{eq:36} is equivalent to $Y^2-XY+X^2+1-2y=0$, with real
+solutions $Y=\tfrac12\bigl(X\pm\sqrt{8y-4-3X^2}\bigr)$ whenever $8y-4\ge3X^2$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) $\tfrac12(x^2+y^2+1-xy-4)-(x-2)=\tfrac12(x^2-xy+y^2-2x+1)$. As a quadratic in $y$ the
+discriminant is $x^2-4(x-1)^2=(2-x)(3x-2)$, which is nonnegative exactly for
+$\tfrac23\le x\le2$. (2) $\tfrac12(X^2+Y^2+1-XY-4)-(y-2)=\tfrac12(Y^2-XY+X^2+1-2y)$, and the
+discriminant in $Y$ is $X^2-4(X^2+1-2y)=8y-4-3X^2$.
+\end{proof}
+
+\begin{center}
+\begin{tikzpicture}[scale=2.6]
+\draw[->,gray] (0.4,0) -- (2.3,0) node[right] {$x$};
+\draw[->,gray] (0.5,-0.1) -- (0.5,1.75) node[above] {$y$};
+\foreach \x in {1,2} \draw[gray] (\x,0.03)--(\x,-0.03) node[below,font=\scriptsize] {$\x$};
+\foreach \y in {1} \draw[gray] (0.53,\y)--(0.47,\y) node[left,font=\scriptsize] {$\y$};
+\draw[thick,domain=0.6667:2,samples=120,smooth] plot (\x,{(\x+sqrt(abs((2-\x)*(3*\x-2))))/2});
+\draw[thick,domain=0.6667:2,samples=120,smooth] plot (\x,{(\x-sqrt(abs((2-\x)*(3*\x-2))))/2});
+\draw[very thick,red!70!black,domain=0.9:1.9,samples=60,smooth] plot (\x,{(\x+sqrt(abs((2-\x)*(3*\x-2))))/2});
+\node[right,font=\small,align=left] at (2.35,1.0) {$x^2-xy+y^2-2x+1=0$.\\ The film uses the thick arc,\\ $0.9\le x\le1.9$, upper branch.};
+\end{tikzpicture}
+\end{center}
+
+The film plots the graph $(x,X)\mapsto Y$ over $0.9\le x\le1.9$, $|X|\le0.7$, with the upper
+signs in Lemma~\ref{lem:conic}. On this domain $y\ge y(0.9)=\tfrac12(0.9+\sqrt{0.77})>0.88$, so
+$8y-4-3X^2>7.04-4-1.47>0$ and the square root is real. Claim~\ref{claim:rigid} says that no
+rational curve moves the match; the preprint uses instead a \emph{formal arc} of matched
+holonomies, along which each polygon trace is a power series $t(u)=t_0+t_1u+\cdots$ with $t_1$
+invertible \cite[Section 1.5]{OAI}. Lemma~\ref{lem:arc} shows why an invertible first coefficient
+is exactly what keeps the powers of $t$ independent.
+
+\section{The logical skeleton of torus detection}\label{sec:skeleton}
+
+Fix one color of weight zero in characteristic zero. The preprint constructs a complex
+\[
+W^{\mathrm{fin}}=N_{\mathrm f}\otimes^{\mathbf L}_{R_{\mathrm f}}K_{\mathrm f},
+\]
+where $R$ comes from the endomorphism algebra of the empty link on $Y$, and $N$, $K$ are modules
+coming from $Z$ and $O$ \cite[Section 1.5]{OAI}. Let $\mathsf A_{\mathrm f}$ be the localized ring
+of functions on the arcs, in which the first coefficients $t_1$ of the four polygon traces are
+inverted.
+
+\begin{claim}[{\cite[Section 1.5, Theorems 10.6 and 13.1]{OAI}}]\label{claim:inj}
+There are injective $k$-linear maps
+\[
+\mathsf A_{\mathrm f}\hookrightarrow H^0_\delta N_{\mathrm f}^{+}\xrightarrow{\ -\otimes k_O\ }H^0_\delta W^{\mathrm{fin}},
+\]
+the powers of $t_0$ are linearly independent in $\mathsf A_{\mathrm f}$, and there is a linear map
+$\Phi$ from the closed evaluation $H^{*}V(X_i)$ to $H^{*}W^{\mathrm{fin}}$ that sends the class of
+$j$ torus pairs to the image of $t_0^{\,j}$.
+\end{claim}
+
+\begin{claim}[{\cite[Theorem 7.1]{OAI}}]\label{claim:annular}
+In the solid torus, for even quantum shifts, the winding-zero component of the perverse heart of
+the signed annular category is equivalent, as a symmetric tensor category, to the category of
+finite-dimensional graded representations of the arc group $\PGL_2[[u]]$.
+\end{claim}
+
+Claim~\ref{claim:annular} is the tool that controls the morphisms needed for the first injection
+of Claim~\ref{claim:inj}. The step from Claim~\ref{claim:inj} to independence of the surface
+classes is pure linear algebra:
+
+\begin{proposition}\label{prop:reflect}
+Let $\Phi\colon V\to W$ be a linear map and $v_0,v_1,\dots\in V$. If $\Phi(v_0),\Phi(v_1),\dots$
+are linearly independent in $W$, then $v_0,v_1,\dots$ are linearly independent in $V$. No
+injectivity of $\Phi$ is needed.
+\end{proposition}
+
+\begin{proof}
+Apply $\Phi$ to a relation $\sum c_jv_j=0$ to get $\sum c_j\Phi(v_j)=0$, so all $c_j=0$.
+\end{proof}
+
+\begin{corollary}[conditional on Claim~\ref{claim:inj}]\label{cor:detect}
+The classes of $j$ torus pairs, $j\ge0$, are linearly independent in $H^{*}V(X_i)$.
+\end{corollary}
+
+\begin{proof}
+A composite of injective linear maps is injective and carries the independent family $(t_0^{\,j})$
+to an independent family. That family is $(\Phi[j\text{ pairs}])_j$. Apply
+Proposition~\ref{prop:reflect}.
+\end{proof}
+
+This is \cite[Theorem 1.2]{OAI}; the preprint notes, as Proposition~\ref{prop:reflect} does, that
+no injectivity assertion is needed for the map from $H^{*}V(X_i)$. Passing from the derived
+evaluation to the ordinary rational skein lasagna module, which gives
+Claim~\ref{claim:main}(1), uses the integration theorem of the companion manuscript
+\cite[Theorem F:1.1]{OAI}.
+
+\section{Connected sums, handles and balls}\label{sec:sum}
+
+For an oriented homotopy sphere $S$ let $P(S)$ be the complex over $\C$ that the theory assigns
+to its coordinate puncture.
+
+\begin{claim}[{\cite[Section 1.4]{OAI}}]\label{claim:tensor}
+$P(X_i\# S)\simeq P(X_i)\otimes_{\C}P(S)$; $H^{*}P(X_i)$ is infinite-dimensional; and
+$H^{*}P(S)$ is one-dimensional when $S=S^4$ and, by \cite[Theorem F:6.9]{OAI}, whenever $S$
+admits a handle decomposition without $1$-handles.
+\end{claim}
+
+\begin{lemma}\label{lem:dim}
+Let $A$ be an infinite-dimensional vector space and $B$ any vector space over a field $k$. Then
+$A\otimes_kB$ is zero or infinite-dimensional; in particular $\dim(A\otimes_kB)\ne1$.
+\lean{top\_mul\_dichotomy}, \lean{top\_mul\_ne\_one}
+\end{lemma}
+
+\begin{proof}
+If $B=0$ the tensor product is zero. Otherwise choose $b\ne0$ in $B$ and a linear functional
+$\beta$ with $\beta(b)=1$. The map $a\mapsto a\otimes b$ is injective, with left inverse
+$\mathrm{id}_A\otimes\beta$, so $A\otimes_kB$ contains a copy of $A$.
+\end{proof}
+
+\begin{corollary}[conditional on Claim~\ref{claim:tensor}]\label{cor:exotic}
+$X_i\# S$ is not diffeomorphic to $S^4$, and it has no handle decomposition without $1$-handles.
+\end{corollary}
+
+\begin{proof}
+By the K\"unneth formula over the field $\C$,
+$H^{*}P(X_i\# S)\cong H^{*}P(X_i)\otimes_{\C}H^{*}P(S)$. By Lemma~\ref{lem:dim} its dimension is
+$0$ or $\infty$, not $1$. A diffeomorphism with $S^4$, or a handle decomposition without
+$1$-handles, would make it $1$ by Claim~\ref{claim:tensor}.
+\end{proof}
+
+The $3$-handle follows by applying the corollary to the dual handle decomposition, and the
+statement about the $4$-ball is deduced in \cite[Section 1.4]{OAI} from the corollary and the
+topological Schoenflies theorem. By Proposition~\ref{prop:sphere} and Freedman's theorem, $X_i\#S$
+is homeomorphic to $S^4$. Together these give Claim~\ref{claim:main}(2),(3), conditional on the
+claims quoted above.
+
+\section{Scope: what is not proved}\label{sec:scope}
+
+\begin{itemize}
+\item \textbf{The theorem.} Claims \ref{claim:main}, \ref{claim:pi1}, \ref{claim:rigid},
+\ref{claim:inj}, \ref{claim:annular} and \ref{claim:tensor} are statements of \cite{OAI}. This
+companion does not prove them and does not check their proofs. In particular it does not show
+that an exotic $4$-sphere exists.
+\item \textbf{Status of the source.} \cite{OAI} is a $177$-page preprint released on 4 December
+2026 in a collection of manuscripts produced by an internal OpenAI model. It is not refereed. Its
+proof uses the companion manuscript on gluing cited there as [F], which is also not refereed. The
+formalization catalogue of the source repository does not list \cite{OAI} at the commit named in
+the references. That repository does contain a Lean statement that the smooth conjecture fails in
+dimension four; it derives its exotic sphere from a different, gauge-theoretic manuscript, which
+\cite[Section 1]{OAI} describes as independent of the Khovanov proof.
+\item \textbf{The table.} Definition~\ref{def:table} is taken from the literature.
+\item \textbf{The pictures.} In the film a $2$-sphere stands for a $4$-manifold, the lasagna
+filling and the construction are schematics, and the matching surface is a real slice for sample
+parameters. The pictures show the objects and the order of the steps. They are not evidence for
+the claims.
+\item \textbf{The Lean file.} \texttt{Companion.lean} checks the tagged statements of Sections
+\ref{sec:kh}--\ref{sec:sum}: matrix identities, the Vandermonde argument, the Euler
+characteristic of a given table, two finite counts and one dimension count. It contains no
+topology.
+\end{itemize}
+
+\section{Lean cross-reference}
+
+All names are in the namespace \texttt{ExoticFourSpheres} of \texttt{Companion.lean}.
+
+\begin{center}
+\small
+\begin{tabular}{p{0.36\textwidth}p{0.58\textwidth}}
+\hline
+Statement & Lean name\\
+\hline
+Proposition \ref{prop:jones} & \texttt{jones\_T25}, \texttt{euler\_T25\_3}, \dots, \texttt{euler\_T25\_15}\\
+Lemma \ref{lem:adj} & \texttt{squared\_trace\_formula}\\
+Lemma \ref{lem:scale} & \texttt{sqTrace\_smul}\\
+Example \ref{ex:nine} & \texttt{sqTrace\_example}, \texttt{sqTrace\_example\_scaled}\\
+Proposition \ref{prop:vdm} & \texttt{no\_relation\_at\_distinct\_values}; also \texttt{powers\_linearIndependent} for $k[X]$\\
+Example \ref{ex:box} & \texttt{vandermonde\_film\_values}\\
+Proposition \ref{prop:sphere} (arithmetic step) & \texttt{betti\_two\_zero}\\
+Lemma \ref{lem:mono} & \texttt{monodromy\_products}\\
+Lemma \ref{lem:slots} & \texttt{slot\_count}, \texttt{slots\_nodup}\\
+Lemma \ref{lem:conic}(1) & \texttt{conic\_sample}\\
+Lemma \ref{lem:dim} & \texttt{top\_mul\_dichotomy}, \texttt{top\_mul\_ne\_one}\\
+\hline
+\end{tabular}
+\end{center}
+
+Lemma~\ref{lem:arc}, Corollary~\ref{cor:functions}, Proposition~\ref{prop:sphere} (apart from
+its arithmetic step), Proposition~\ref{prop:reflect} and Lemma~\ref{lem:conic}(2) are proved in
+this paper only.
+
+\begin{thebibliography}{9}
+\bibitem{OAI} OpenAI, \emph{Exotic four-spheres detected by Khovanov homology}, OpenAI Math
+Release preprint, 4 December 2026.
+\url{https://github.com/openai/math/tree/main/preprints/Exotic-four-spheres-detected-by-Khovanov-homology-December-4-2026},
+repository commit \texttt{231fff3d84657fd4e36282e32c099d048bbe6b68}, Apache License 2.0. The
+statements marked ``Claim of the preprint'', the formulas \eqref{eq:t}, \eqref{eq:X},
+\eqref{eq:36}, \eqref{eq:37}, Lemma~\ref{lem:mono} and the outline of the proof of
+Proposition~\ref{prop:sphere} are taken from it. References of the form ``F:1.1'' are to its
+companion manuscript \emph{Gluing, sweep operators and skein width in dimension four}, as cited
+there.
+\bibitem{Freedman} M. H. Freedman, \emph{The topology of four-dimensional manifolds},
+J. Differential Geom. \textbf{17} (1982), 357--453.
+\bibitem{Khovanov} M. Khovanov, \emph{A categorification of the Jones polynomial},
+Duke Math. J. \textbf{101} (2000), 359--426.
+\bibitem{Milnor} J. Milnor, \emph{On manifolds homeomorphic to the $7$-sphere},
+Ann. of Math. (2) \textbf{64} (1956), 399--405.
+\bibitem{MWW} K. Morrison, K. Walker and P. Wedrich, \emph{Invariants of $4$-manifolds from
+Khovanov--Rozansky link homology}, Geom. Topol. \textbf{26} (2022), 3367--3420.
+\end{thebibliography}
+
+\end{document}

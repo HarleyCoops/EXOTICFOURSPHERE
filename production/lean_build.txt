@@ -1,0 +1,11 @@
+9.000000
+9.000000
+3.750000
+[4, 2, 3, 2]
+'ExoticFourSpheres.squared_trace_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExoticFourSpheres.sqTrace_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExoticFourSpheres.powers_linearIndependent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExoticFourSpheres.no_relation_at_distinct_values' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExoticFourSpheres.jones_T25' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExoticFourSpheres.monodromy_products' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExoticFourSpheres.top_mul_ne_one' depends on axioms: [propext, Classical.choice, Quot.sound]

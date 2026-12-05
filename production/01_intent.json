@@ -1,0 +1,40 @@
+{
+  "core_claim": "A preprint from OpenAI (4 December 2026) claims that the smooth four-dimensional Poincare conjecture is false: it builds homotopy 4-spheres X_i from two knots, and one torus inside X_i, taken as j oppositely oriented parallel pairs, gives infinitely many linearly independent classes in the rational gl_2 skein lasagna module, where the standard S^4 has only the class of the empty surface.",
+  "audience": "A viewer with one year of university mathematics: knows what a sphere, a torus, a matrix, a trace and a determinant are, and has seen the words 'homotopy' and 'manifold'. Does not know Khovanov homology, skein lasagna modules or character varieties. Fears: a wall of four-dimensional jargon, and being told that an unrefereed claim is a settled fact. The film answers both: every object gets a 3D picture and a plain caption, and the last act says exactly what is and is not checked.",
+  "emotional_arc": [
+    "Wonder: a sphere can be 'the same' in two different ways, and in dimension four nobody knew if the two ways agree.",
+    "Curiosity: a detector built from knots, Khovanov homology, sees more than a polynomial does.",
+    "Tension: a manifold is built from two knots; it is a homotopy sphere for every pair of knots, so where can any difference hide?",
+    "Revelation: one torus, two orientations, one number, the squared trace t = tr(G)^2/det(G); its powers never become dependent.",
+    "Sober awe: the consequences (no smooth identification with S^4, forced 1- and 3-handles, an exotic 4-ball) and the honest status: a 177-page preprint, not refereed."
+  ],
+  "scope": {
+    "in": [
+      "The statement of the smooth 4D Poincare conjecture and the difference between homeomorphic and diffeomorphic.",
+      "Khovanov homology as a table of vector spaces whose graded Euler characteristic is the Jones polynomial, with the torus knot T(2,5) as the worked example.",
+      "The skein lasagna module as surfaces with input balls, and why the standard S^4 gives the span of the empty surface.",
+      "The construction X = W u (four caps T^2 x D^2) = O u_Y Z, the free group of rank four, chi = 2, and Proposition 2.3.",
+      "The squared trace t(gamma) = tr(G) tr(G^-1) = tr(G)^2 / det(G), its scale invariance, and a numerical example.",
+      "Linear independence of 1, t, t^2, ... shown by a Vandermonde determinant.",
+      "The puzzle (every local system on a homotopy sphere is trivial), the two cuts, the four polygons with 11 slot tori, the formal arc t(u) = t_0 + t_1 u + ...",
+      "The gluing statement W^fin = N_f (x)^L_{R_f} K_f, the two injections, and the annular theorem (arc group PGL_2[[u]]).",
+      "Theorem 1.1 parts (1), (2), (3) and the tensor formula P(X_i # S) = P(X_i) (x)_C P(S).",
+      "The verification status of the preprint."
+    ],
+    "out": [
+      "Any proof of the gluing theorems of the companion manuscript [F].",
+      "The construction of Khovanov homology from the cube of resolutions (only its output is shown).",
+      "Sections 5-15 in detail: charges, vertical reduction, handle pages, the page estimate, horizontal classes, profiles.",
+      "The connected-sum monoid results of [M] and the gauge-theoretic proof of [D], [E].",
+      "The choice of the primes p_{i1}, p_{i2} and the character variety calculations of Section 3.",
+      "Any claim that the result is verified."
+    ]
+  },
+  "duration_seconds": 450,
+  "title_options": [
+    "Exotic Four-Spheres",
+    "One Torus, Infinitely Many Classes",
+    "The Sphere That Khovanov Homology Can Tell Apart"
+  ],
+  "the_big_zoom": "The camera dives into the fraction tr(G)^2 / det(G) on the floor of the torus station. Scale G by a number c: the numerator gains c^2, the denominator gains c^2, and the value does not move. The worked matrix G = [[2,1],[1,1]] gives t = 9, and 3G gives 81/9 = 9. This is the moment the viewer sees that two oppositely oriented tori measure one honest number."
+}

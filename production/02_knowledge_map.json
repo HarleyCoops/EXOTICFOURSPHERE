@@ -1,0 +1,226 @@
+{
+  "target": "Claim of the preprint (Theorem 1.1): for each knot-bar sphere X_i there is a normally framed oriented torus whose j oppositely oriented parallel pairs, j >= 0, give linearly independent classes in the rational gl_2 skein lasagna module of X_i; hence X_i # S is homeomorphic but not diffeomorphic to S^4 for every homotopy 4-sphere S, every handle decomposition has a 1-handle and a 3-handle, and the punctured sphere is an exotic 4-ball with no smooth embedding in S^4.",
+  "nodes": [
+    {
+      "id": "target",
+      "name": "Exotic four-spheres (Theorem 1.1)",
+      "why_needed": "The claim of the film.",
+      "depth": 0,
+      "assumed": false,
+      "visual_seed": "Two wire spheres side by side: one with a round grid, one with a sheared grid; a dial reads 1 on the first and infinity on the second."
+    },
+    {
+      "id": "consequences",
+      "name": "Connected sums, handles, exotic ball",
+      "why_needed": "Turns torus detection into the three parts of the theorem.",
+      "depth": 1,
+      "assumed": false,
+      "visual_seed": "Two balls joined by a neck; a ball with one arched 1-handle; a dimension counter that can only show 0 or infinity."
+    },
+    {
+      "id": "gluing",
+      "name": "Gluing: W^fin and two injections",
+      "why_needed": "Shows that the powers of the trace survive when the pieces are glued.",
+      "depth": 1,
+      "assumed": false,
+      "visual_seed": "Two pieces O and Z slide together along a sheet Y; a column of beads t_0^j passes through two gates without merging."
+    },
+    {
+      "id": "arc_group",
+      "name": "Annular heart = representations of PGL_2[[u]]",
+      "why_needed": "Controls the morphisms that the gluing needs in the solid torus.",
+      "depth": 2,
+      "assumed": false,
+      "visual_seed": "A solid torus with curves that do not wind around it; a short arc leaves a point g_0 with velocity g_1."
+    },
+    {
+      "id": "formal_arc",
+      "name": "Formal arc of matched holonomies",
+      "why_needed": "Gives a trace that varies although no rational family exists.",
+      "depth": 2,
+      "assumed": false,
+      "visual_seed": "A saddle surface of matches; a short glowing arc on it with a tangent arrow labelled t_1."
+    },
+    {
+      "id": "polygons",
+      "name": "Two cuts, four polygons, eleven slots",
+      "why_needed": "Explains where the trace lives after the sphere is cut.",
+      "depth": 2,
+      "assumed": false,
+      "visual_seed": "Four rings of beads with 4, 2, 3 and 2 beads; each ring glows in one colour because its strips carry one trace."
+    },
+    {
+      "id": "puzzle",
+      "name": "Local systems on a homotopy sphere are trivial",
+      "why_needed": "The obstacle that the proof must pass.",
+      "depth": 2,
+      "assumed": false,
+      "visual_seed": "A loop on a sphere shrinks to a point; a matrix attached to the loop relaxes to the identity."
+    },
+    {
+      "id": "independence",
+      "name": "Powers 1, t, t^2, ... are independent",
+      "why_needed": "j torus pairs correspond to t^j, so independence of powers is independence of classes.",
+      "depth": 1,
+      "assumed": false,
+      "visual_seed": "The parabola (1, t, t^2) on the plane x = 1; three arrows from the origin to it span a box of nonzero volume."
+    },
+    {
+      "id": "squared_trace",
+      "name": "Squared trace t = tr(G) tr(G^-1) = tr(G)^2/det(G)",
+      "why_needed": "The function that a pair of oppositely oriented tori evaluates to.",
+      "depth": 2,
+      "assumed": false,
+      "visual_seed": "A loop gamma sweeps around a circle into a torus; a second copy with reversed arrows; a 2x2 matrix rides the loop."
+    },
+    {
+      "id": "construction",
+      "name": "Knot-bar spheres X(K_0, K_1)",
+      "why_needed": "The manifolds in which the torus lives.",
+      "depth": 2,
+      "assumed": false,
+      "visual_seed": "A central body O with four arched bars and four tori capping the gaps; two bars carry small knots."
+    },
+    {
+      "id": "homotopy_sphere",
+      "name": "pi_1 = 1 and chi = 2 give a homotopy sphere",
+      "why_needed": "Shows the built manifold is a candidate counterexample.",
+      "depth": 3,
+      "assumed": false,
+      "visual_seed": "Four gold loops around four caps; each cap swallows one loop."
+    },
+    {
+      "id": "lasagna",
+      "name": "Skein lasagna module",
+      "why_needed": "The invariant in which the classes live.",
+      "depth": 2,
+      "assumed": false,
+      "visual_seed": "A large wire ball; inside it small balls, each with a link on its skin, joined by a sheet of surface."
+    },
+    {
+      "id": "khovanov",
+      "name": "Khovanov homology",
+      "why_needed": "The local input of the lasagna module.",
+      "depth": 3,
+      "assumed": false,
+      "visual_seed": "The torus knot T(2,5) wound on a faint torus; six columns rise from a grid of bidegrees."
+    },
+    {
+      "id": "two_samenesses",
+      "name": "Homeomorphic versus diffeomorphic",
+      "why_needed": "The conjecture is about the gap between them.",
+      "depth": 3,
+      "assumed": false,
+      "visual_seed": "The same sphere with two coordinate grids."
+    },
+    {
+      "id": "matrices",
+      "name": "2x2 matrices, trace, determinant",
+      "why_needed": "Needed to read the squared trace.",
+      "depth": 4,
+      "assumed": true,
+      "visual_seed": "A 2x2 array with its diagonal lit."
+    },
+    {
+      "id": "surfaces",
+      "name": "Sphere, torus, loop, surface",
+      "why_needed": "The objects of every picture.",
+      "depth": 4,
+      "assumed": true,
+      "visual_seed": "A torus drawn by its meridians and longitudes."
+    }
+  ],
+  "edges": [
+    [
+      "matrices",
+      "squared_trace"
+    ],
+    [
+      "surfaces",
+      "two_samenesses"
+    ],
+    [
+      "surfaces",
+      "khovanov"
+    ],
+    [
+      "two_samenesses",
+      "target"
+    ],
+    [
+      "khovanov",
+      "lasagna"
+    ],
+    [
+      "lasagna",
+      "target"
+    ],
+    [
+      "surfaces",
+      "construction"
+    ],
+    [
+      "homotopy_sphere",
+      "construction"
+    ],
+    [
+      "construction",
+      "squared_trace"
+    ],
+    [
+      "squared_trace",
+      "independence"
+    ],
+    [
+      "independence",
+      "target"
+    ],
+    [
+      "construction",
+      "puzzle"
+    ],
+    [
+      "puzzle",
+      "polygons"
+    ],
+    [
+      "polygons",
+      "formal_arc"
+    ],
+    [
+      "formal_arc",
+      "gluing"
+    ],
+    [
+      "arc_group",
+      "gluing"
+    ],
+    [
+      "gluing",
+      "target"
+    ],
+    [
+      "lasagna",
+      "consequences"
+    ],
+    [
+      "consequences",
+      "target"
+    ]
+  ],
+  "spine": [
+    "two_samenesses",
+    "khovanov",
+    "lasagna",
+    "construction",
+    "homotopy_sphere",
+    "squared_trace",
+    "independence",
+    "puzzle",
+    "polygons",
+    "formal_arc",
+    "gluing",
+    "consequences",
+    "target"
+  ]
+}
